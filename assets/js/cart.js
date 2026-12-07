@@ -69,7 +69,7 @@
         title: String(item.title || 'Десерт'),
         subtitle: String(item.subtitle || ''),
         price: Math.max(1, Math.round(Number(item.price) || 0)),
-        image: String(item.image || 'assets/images/logo-mark.webp'),
+        image: String(item.image || 'assets/images/logo-mark.svg?v=2'),
         qty: addQty
       });
     }

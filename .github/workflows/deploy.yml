@@ -75,3 +75,11 @@ jobs:
           else
             echo "Managed via native Vercel GitHub Integration."
           fi
+
+      - name: Verify Live Production Pages on Vercel
+        run: |
+          sleep 10
+          for page in "" "menu.html" "atelier.html" "about.html" "contacts.html"; do
+            curl -fsSL "https://samostiyna.vercel.app/$page" | grep -q "Maison Park Avenue"
+          done
+          echo "All 5 live pages verified on https://samostiyna.vercel.app/"
