@@ -1,0 +1,77 @@
+name: CI/CD Quality & Vercel Deploy
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  quality-audit:
+    name: Quality, Data, SEO & Security Audit
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Check JS Syntax across all modules
+        run: |
+          for f in assets/js/*.js; do
+            node --check "$f"
+          done
+          echo "All JS modules passed syntax validation."
+
+      - name: Validate data.json & WebP image assets
+        run: |
+          python3 - << 'EOF'
+          import json, os
+          with open('assets/data/data.json', encoding='utf-8') as f:
+              data = json.load(f)
+          items = data.get('menuItems', [])
+          assert len(items) == 25, f"Expected 25 menu items, got {len(items)}"
+          for item in items:
+              assert os.path.isfile(item['image']), f"Missing image: {item['image']}"
+          for ext in data.get('galleryExtras', []):
+              assert os.path.isfile(ext['image']), f"Missing gallery extra: {ext['image']}"
+          print("Validated 25 menu items + galleryExtras + all WebP files.")
+          EOF
+
+      - name: Verify 5 HTML pages, SEO & XSS Security Gate
+        run: |
+          for page in index.html menu.html atelier.html about.html contacts.html; do
+            test -f "$page"
+            grep -q 'rel="canonical"' "$page"
+            grep -q 'property="og:title"' "$page"
+          done
+          test -f robots.txt
+          test -f sitemap.xml
+          test -f vercel.json
+          ! grep -rn "innerHTML" assets/js/atelier.js assets/js/contacts.js assets/js/cart.js
+          echo "All 5 pages, SEO tags, and XSS gates passed!"
+
+  deploy:
+    name: Production Deploy (Vercel)
+    needs: quality-audit
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Deploy via Vercel CLI (optional secret) or GitHub Integration
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+        run: |
+          if [ -n "$VERCEL_TOKEN" ]; then
+            npm install --global vercel@latest
+            vercel pull --yes --environment=production --token="$VERCEL_TOKEN"
+            vercel deploy --prod --yes --token="$VERCEL_TOKEN"
+          else
+            echo "Managed via native Vercel GitHub Integration."
+          fi

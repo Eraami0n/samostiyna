@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="uk" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>Контакти, Карта &amp; Бронювання столика — Maison Park Avenue</title>
+  <meta name="description" content="Адреса кав'ярні-кондитерської Park Avenue (м. Монастирище, вул. Соборна, 132), інтерактивна карта Google Maps, графік випічки та онлайн-бронювання столика.">
+  <link rel="canonical" href="https://samostiyna.vercel.app/contacts.html">
+  <link rel="icon" type="image/webp" href="assets/images/logo-mark.webp">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="uk_UA">
+  <meta property="og:title" content="Контакти та бронювання — Maison Park Avenue">
+  <meta property="og:description" content="Забронюйте столик у залі або на літній терасі, або прокладіть маршрут до вул. Соборної, 132 у Монастирищі.">
+  <meta property="og:image" content="https://samostiyna.vercel.app/assets/images/hero-atelier.webp">
+  <meta property="og:url" content="https://samostiyna.vercel.app/contacts.html">
+
+  <script>
+    (function () {
+      var saved = localStorage.getItem('parkAvenue_theme');
+      var dark = saved === 'dark' || (!saved && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      document.documentElement.classList.toggle('dark', dark);
+      var meta = document.querySelector('meta[name="color-scheme"]');
+      if (meta) meta.setAttribute('content', dark ? 'dark' : 'light');
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Manrope"', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <link rel="stylesheet" href="assets/css/main.css">
+</head>
+<body class="min-h-screen flex flex-col bg-[#FBF8F3] dark:bg-[#120D0B] text-[#1E1410] dark:text-[#F7F1E8] antialiased">
+  <a href="#main-content" class="skip-link">Перейти до основного вмісту</a>
+
+  <!-- STICKY HEADER -->
+  <header class="sticky top-0 z-40 bg-[#FBF8F3]/90 dark:bg-[#120D0B]/90 backdrop-blur-md border-b border-[#E6DDD0] dark:border-[#332722]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+      <a href="index.html" class="flex items-center gap-3 group shrink-0">
+        <img src="assets/images/logo-mark.webp" alt="Логотип Park Avenue" width="42" height="42" class="w-10 h-10 object-contain rounded-full">
+        <div>
+          <span class="font-serif text-xl sm:text-2xl font-bold tracking-tight text-[#7C2D36] dark:text-[#DDA36A] block leading-none">Park Avenue</span>
+          <span class="text-[10px] uppercase tracking-[0.2em] font-bold text-[#68564E] dark:text-[#BCAE9F] block mt-0.5">Patisserie &amp; Coffee</span>
+        </div>
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-7" aria-label="Основна навігація">
+        <a href="index.html" class="text-sm font-semibold text-[#1E1410] dark:text-[#F7F1E8] hover:text-[#7C2D36] dark:hover:text-[#DDA36A] transition-colors py-1">Головна</a>
+        <a href="menu.html" class="text-sm font-semibold text-[#1E1410] dark:text-[#F7F1E8] hover:text-[#7C2D36] dark:hover:text-[#DDA36A] transition-colors py-1">Меню вітрини</a>
+        <a href="atelier.html" class="text-sm font-semibold text-[#1E1410] dark:text-[#F7F1E8] hover:text-[#7C2D36] dark:hover:text-[#DDA36A] transition-colors py-1">Ательє &amp; Кава-бар</a>
+        <a href="about.html" class="text-sm font-semibold text-[#1E1410] dark:text-[#F7F1E8] hover:text-[#7C2D36] dark:hover:text-[#DDA36A] transition-colors py-1">Про нас &amp; Галерея</a>
+        <a href="contacts.html" aria-current="page" class="text-sm font-bold text-[#7C2D36] dark:text-[#DDA36A] border-b-2 border-[#7C2D36] dark:border-[#DDA36A] py-1">Контакти</a>
+      </nav>
+
+      <div class="flex items-center gap-2.5">
+        <button id="themeToggleBtn" type="button" aria-pressed="false" aria-label="Увімкнути темну тему оформлення" class="w-10 h-10 rounded-full border border-[#E6DDD0] dark:border-[#332722] bg-white dark:bg-[#1C1512] flex items-center justify-center text-[#1E1410] dark:text-[#DDA36A]">
+          <svg data-theme-icon="moon" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+          <svg data-theme-icon="sun" class="w-5 h-5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 3v2m0 14v2m9-9h-2M5 12H3m15.364-6.364l-1.414 1.414M7.05 16.95l-1.414 1.414m12.728 0l-1.414-1.414M7.05 7.05L5.636 5.636M12 8a4 4 0 100 8 4 4 0 000-8z"/></svg>
+        </button>
+
+        <button type="button" data-open-cart aria-label="Відкрити кошик замовлень" class="relative inline-flex items-center gap-2 min-h-[40px] px-4 py-2 rounded-full bg-[#7C2D36] hover:bg-[#5F2028] dark:bg-[#DDA36A] dark:hover:bg-[#E7B684] text-white dark:text-[#120D0B] text-xs sm:text-sm font-bold shadow-sm transition-colors">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+          <span class="hidden sm:inline">Кошик</span>
+          <span data-cart-badge class="hidden min-w-[20px] h-5 px-1.5 rounded-full bg-[#FBF8F3] dark:bg-[#120D0B] text-[#7C2D36] dark:text-[#DDA36A] text-[11px] font-extrabold inline-flex items-center justify-center">0</span>
+        </button>
+
+        <button id="mobileMenuOpenBtn" type="button" aria-label="Відкрити меню навігації" class="lg:hidden w-10 h-10 rounded-full border border-[#E6DDD0] dark:border-[#332722] bg-white dark:bg-[#1C1512] flex items-center justify-center">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="flex-1 py-10 sm:py-14">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <nav aria-label="Хлібні крихти" class="text-xs font-semibold text-[#68564E] dark:text-[#BCAE9F] mb-3">
+        <a href="index.html" class="hover:underline">Головна</a> / <span>Контакти &amp; Бронювання</span>
+      </nav>
+
+      <div class="max-w-3xl mb-10">
+        <h1 class="font-serif text-3xl sm:text-5xl font-bold">Завітайте в гості або забронюйте столик</h1>
+        <p class="text-sm sm:text-base text-[#68564E] dark:text-[#BCAE9F] mt-2">м. Монастирище, вул. Соборна, 132 — щодня з 07:30 до 22:00.</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+        <!-- LEFT: CONTACT CARDS + MAP -->
+        <div class="lg:col-span-5 space-y-6">
+          <address class="not-italic bg-white dark:bg-[#1C1512] p-6 rounded-3xl border border-[#E6DDD0] dark:border-[#332722] shadow-sm space-y-4 text-sm">
+            <div>
+              <span class="text-xs uppercase tracking-wider font-bold text-[#9A6232] dark:text-[#DDA36A] block">Адреса</span>
+              <p class="font-bold text-base mt-0.5">вул. Соборна, 132 (132є), м. Монастирище</p>
+              <p class="text-xs text-[#68564E] dark:text-[#BCAE9F]">Черкаська область, 19100 • Літня веранда та основний зал</p>
+            </div>
+            <div>
+              <span class="text-xs uppercase tracking-wider font-bold text-[#9A6232] dark:text-[#DDA36A] block">Телефон</span>
+              <a href="tel:+380974582674" class="font-bold text-base text-[#7C2D36] dark:text-[#DDA36A] hover:underline">+380 (97) 458-26-74</a>
+            </div>
+            <div>
+              <span class="text-xs uppercase tracking-wider font-bold text-[#9A6232] dark:text-[#DDA36A] block">Instagram</span>
+              <a href="https://www.instagram.com/park.avenue.mon?hvrq=MXgzbXdseGpzdnp2Zg==" target="_blank" rel="noopener noreferrer" class="font-bold text-[#7C2D36] dark:text-[#DDA36A] hover:underline">@park.avenue.mon</a>
+            </div>
+            <div class="pt-3 border-t border-[#E6DDD0] dark:border-[#332722]">
+              <span class="text-xs uppercase tracking-wider font-bold text-[#9A6232] dark:text-[#DDA36A] block mb-2">Хвилі свіжої випічки</span>
+              <ul class="space-y-1 text-xs text-[#68564E] dark:text-[#BCAE9F]">
+                <li><strong>07:30</strong> — Ранкові круасани, ватрушки та кава</li>
+                <li><strong>12:30</strong> — Еклери, чізкейки та корпусні десерти</li>
+                <li><strong>17:30</strong> — Вечірня вітрина тортів та реміснича піца</li>
+              </ul>
+            </div>
+          </address>
+
+          <div class="rounded-3xl overflow-hidden border border-[#E6DDD0] dark:border-[#332722] shadow-sm bg-[#F4ECE1] dark:bg-[#1C1512]">
+            <iframe
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2614.885614528!2d29.803113!3d48.9956783!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x40d28b7f2acce00f%3A0xc0e34ecf7bf76b3e!2sPark%20Avenue!5e0!3m2!1suk!2sua!4v1731318000000!5m2!1suk!2sua"
+              title="Карта розташування Cafe Park Avenue у м. Монастирище"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              class="w-full h-72 border-0"
+            ></iframe>
+          </div>
+        </div>
+
+        <!-- RIGHT: BOOKING & FEEDBACK FORM WITH REGEX VALIDATION -->
+        <section aria-labelledby="bookingFormTitle" class="lg:col-span-7 bg-white dark:bg-[#1C1512] p-6 sm:p-8 rounded-3xl border border-[#E6DDD0] dark:border-[#332722] shadow-sm">
+          <h2 id="bookingFormTitle" class="font-serif text-2xl sm:text-3xl font-bold mb-2">Онлайн-бронювання та зворотний зв'язок</h2>
+          <p class="text-xs sm:text-sm text-[#68564E] dark:text-[#BCAE9F] mb-6">Заповніть форму — менеджер зателефонує протягом 15 хвилин для підтвердження.</p>
+
+          <form id="contactBookingForm" novalidate class="space-y-5">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="bookingName" class="block text-xs font-bold uppercase tracking-wider mb-1.5">Ваше ім'я <span class="text-red-600">*</span></label>
+                <input id="bookingName" type="text" autocomplete="name" required aria-required="true" aria-invalid="false" placeholder="Олена Ковальчук" class="pa-input w-full min-h-[44px] px-4 rounded-xl border border-[#E6DDD0] dark:border-[#332722] bg-[#FBF8F3] dark:bg-[#261D19] text-sm">
+                <p id="bookingNameError" class="hidden text-xs font-bold text-red-600 dark:text-red-400 mt-1" role="alert"></p>
+              </div>
+
+              <div>
+                <label for="bookingPhone" class="block text-xs font-bold uppercase tracking-wider mb-1.5">Телефон <span class="text-red-600">*</span></label>
+                <input id="bookingPhone" type="tel" autocomplete="tel" required aria-required="true" aria-invalid="false" data-base-describedby="bookingPhoneHint" placeholder="+380XXXXXXXXX" class="pa-input w-full min-h-[44px] px-4 rounded-xl border border-[#E6DDD0] dark:border-[#332722] bg-[#FBF8F3] dark:bg-[#261D19] text-sm">
+                <p id="bookingPhoneHint" class="text-[11px] text-[#68564E] dark:text-[#BCAE9F] mt-1">Формат: +380971234567</p>
+                <div id="phoneSuggestWrap" class="hidden mt-1.5">
+                  <button id="phoneSuggestBtn" type="button" class="text-xs font-bold px-3 py-1 rounded-lg bg-[#F4ECE1] dark:bg-[#261D19] text-[#7C2D36] dark:text-[#DDA36A] border border-[#E6DDD0] dark:border-[#332722]"></button>
+                </div>
+                <p id="bookingPhoneError" class="hidden text-xs font-bold text-red-600 dark:text-red-400 mt-1" role="alert"></p>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="bookingEmail" class="block text-xs font-bold uppercase tracking-wider mb-1.5">Електронна пошта <span class="text-red-600">*</span></label>
+                <input id="bookingEmail" type="email" autocomplete="email" required aria-required="true" aria-invalid="false" placeholder="olena@gmail.com" class="pa-input w-full min-h-[44px] px-4 rounded-xl border border-[#E6DDD0] dark:border-[#332722] bg-[#FBF8F3] dark:bg-[#261D19] text-sm">
+                <p id="bookingEmailError" class="hidden text-xs font-bold text-red-600 dark:text-red-400 mt-1" role="alert"></p>
+              </div>
+
+              <div>
+                <label for="bookingTopic" class="block text-xs font-bold uppercase tracking-wider mb-1.5">Тема звернення</label>
+                <select id="bookingTopic" class="w-full min-h-[44px] px-4 rounded-xl border border-[#E6DDD0] dark:border-[#332722] bg-[#FBF8F3] dark:bg-[#261D19] text-sm font-semibold">
+                  <option value="hall">Бронювання столика в залі</option>
+                  <option value="terrace">Бронювання столика на літній терасі</option>
+                  <option value="cake">Консультація щодо святкового торта</option>
+                  <option value="feedback">Відгук або пропозиція</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="bookingDate" class="block text-xs font-bold uppercase tracking-wider mb-1.5">Бажана дата</label>
+                <input id="bookingDate" type="date" required aria-invalid="false" class="pa-input w-full min-h-[44px] px-4 rounded-xl border border-[#E6DDD0] dark:border-[#332722] bg-[#FBF8F3] dark:bg-[#261D19] text-sm">
+                <p id="bookingDateError" class="hidden text-xs font-bold text-red-600 dark:text-red-400 mt-1" role="alert"></p>
+              </div>
+              <div>
+                <label for="bookingGuests" class="block text-xs font-bold uppercase tracking-wider mb-1.5">Кількість гостей (1–25)</label>
+                <input id="bookingGuests" type="number" min="1" max="25" step="1" value="2" required aria-invalid="false" class="pa-input w-full min-h-[44px] px-4 rounded-xl border border-[#E6DDD0] dark:border-[#332722] bg-[#FBF8F3] dark:bg-[#261D19] text-sm">
+                <p id="bookingGuestsError" class="hidden text-xs font-bold text-red-600 dark:text-red-400 mt-1" role="alert"></p>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex items-center justify-between mb-1.5">
+                <label for="bookingMessage" class="block text-xs font-bold uppercase tracking-wider">Повідомлення <span class="text-red-600">*</span></label>
+                <span id="bookingMsgCounter" class="text-[11px] font-bold text-[#68564E] dark:text-[#BCAE9F]">0 / 500</span>
+              </div>
+              <textarea id="bookingMessage" rows="4" maxlength="500" required aria-required="true" aria-invalid="false" placeholder="Вкажіть бажаний час візиту, побажання щодо десертів або столика біля вікна..." class="pa-input w-full p-4 rounded-2xl border border-[#E6DDD0] dark:border-[#332722] bg-[#FBF8F3] dark:bg-[#261D19] text-sm"></textarea>
+              <p id="bookingMessageError" class="hidden text-xs font-bold text-red-600 dark:text-red-400 mt-1" role="alert"></p>
+            </div>
+
+            <div>
+              <label class="flex items-start gap-2.5 text-xs sm:text-sm cursor-pointer">
+                <input id="bookingConsent" type="checkbox" required aria-invalid="false" class="mt-0.5 accent-[#7C2D36] dark:accent-[#DDA36A]">
+                <span class="text-[#68564E] dark:text-[#BCAE9F]">Я погоджуюся на обробку моєї заявки для зворотного зв'язку з кав'ярнею Park Avenue.</span>
+              </label>
+              <p id="bookingConsentError" class="hidden text-xs font-bold text-red-600 dark:text-red-400 mt-1" role="alert"></p>
+            </div>
+
+            <button type="submit" class="w-full sm:w-auto min-h-[48px] px-8 py-3 rounded-full bg-[#7C2D36] hover:bg-[#5F2028] dark:bg-[#DDA36A] dark:hover:bg-[#E7B684] text-white dark:text-[#120D0B] text-sm font-bold shadow-md transition-colors">
+              Надіслати заявку
+            </button>
+          </form>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <!-- BOOKING SUCCESS DIALOG -->
+  <dialog id="bookingSuccessDialog" closedby="any" aria-labelledby="bookingDialogTitle" class="pa-modal m-auto w-full max-w-md rounded-3xl bg-white dark:bg-[#1C1512] text-[#1E1410] dark:text-[#F7F1E8] border border-[#E6DDD0] dark:border-[#332722] p-6 sm:p-8 shadow-2xl">
+    <button id="bookingDialogCloseBtn" type="button" aria-label="Закрити вікно" class="absolute top-4 right-4 w-8 h-8 rounded-full border border-[#E6DDD0] dark:border-[#332722] flex items-center justify-center">✕</button>
+    <div class="w-14 h-14 mx-auto mb-4 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center text-2xl font-bold">✓</div>
+    <h2 id="bookingDialogTitle" class="font-serif text-2xl font-bold text-center mb-2">Заявку успішно надіслано!</h2>
+    <p class="text-xs sm:text-sm text-center text-[#68564E] dark:text-[#BCAE9F] mb-5">Форма пройшла клієнтську RegEx-валідацію. Нижче наведено деталі вашого звернення:</p>
+    <ul id="bookingSummaryList" class="bg-[#FBF8F3] dark:bg-[#261D19] rounded-2xl p-4 border border-[#E6DDD0] dark:border-[#332722] mb-5"></ul>
+    <button id="bookingDialogOkBtn" type="button" class="w-full min-h-[44px] rounded-full bg-[#7C2D36] dark:bg-[#DDA36A] text-white dark:text-[#120D0B] text-sm font-bold">Зрозуміло</button>
+  </dialog>
+
+  <!-- SHARED FOOTER -->
+  <footer class="bg-[#1E1410] dark:bg-[#0B0806] text-[#FBF8F3] pt-14 pb-10 border-t border-[#332722]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 pb-10 border-b border-white/10">
+        <div>
+          <div class="flex items-center gap-3 mb-4">
+            <img src="assets/images/logo-mark.webp" alt="Логотип Park Avenue" width="38" height="38" loading="lazy" class="w-9 h-9 rounded-full">
+            <span class="font-serif text-2xl font-bold text-[#DDA36A]">Park Avenue</span>
+          </div>
+          <p class="text-sm text-[#BCAE9F] leading-relaxed mb-4">Кав'ярня-кондитерська авторських десертів у самому серці Монастирища (вул. Соборна, 132).</p>
+          <a href="https://www.instagram.com/park.avenue.mon?hvrq=MXgzbXdseGpzdnp2Zg==" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-xs font-bold px-3.5 py-2 rounded-full bg-white/10 hover:bg-white/20 transition-colors">Instagram @park.avenue.mon</a>
+        </div>
+        <div>
+          <h3 class="font-serif text-lg font-bold mb-4 text-[#DDA36A]">Розділи сайту</h3>
+          <ul class="space-y-2.5 text-sm text-[#BCAE9F]">
+            <li><a href="index.html" class="hover:text-white transition-colors">Головна</a></li>
+            <li><a href="menu.html" class="hover:text-white transition-colors">Меню вітрини (25 позицій)</a></li>
+            <li><a href="atelier.html" class="hover:text-white transition-colors">Ательє тортів &amp; Кава-бар</a></li>
+            <li><a href="about.html" class="hover:text-white transition-colors">Про нас &amp; Галерея</a></li>
+            <li><a href="contacts.html" class="hover:text-white transition-colors">Контакти &amp; Бронювання</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="font-serif text-lg font-bold mb-4 text-[#DDA36A]">Графік та адреса</h3>
+          <ul class="space-y-2 text-sm text-[#BCAE9F]">
+            <li>вул. Соборна, 132, м. Монастирище</li>
+            <li>Щодня: 07:30 – 22:00</li>
+            <li><a href="tel:+380974582674" class="text-white font-semibold hover:underline">+380 (97) 458-26-74</a></li>
+            <li class="text-xs pt-1">Промокод на знижку 10%: <strong class="text-[#DDA36A]">PARK10</strong></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="font-serif text-lg font-bold mb-4 text-[#DDA36A]">Новини вітрини</h3>
+          <p class="text-xs text-[#BCAE9F] mb-3">Отримуйте сповіщення про сезонні десерти та святкові набори:</p>
+          <form id="newsletterForm" novalidate class="space-y-2">
+            <label for="newsletterEmail" class="sr-only">Електронна пошта</label>
+            <input type="email" id="newsletterEmail" required aria-invalid="false" placeholder="name@gmail.com" class="pa-input w-full px-3.5 py-2.5 rounded-xl bg-white/10 border border-white/20 text-sm text-white placeholder-white/45 focus:outline-none focus:border-[#DDA36A]">
+            <p id="newsletterError" class="hidden text-xs text-red-300 font-semibold" role="alert"></p>
+            <p id="newsletterStatus" class="hidden text-xs text-emerald-300 font-semibold" role="status"></p>
+            <button type="submit" class="w-full min-h-[40px] rounded-xl bg-[#DDA36A] hover:bg-[#E7B684] text-[#120D0B] text-xs font-extrabold transition-colors">Підписатися</button>
+          </form>
+        </div>
+      </div>
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#BCAE9F]">
+        <p>&copy; 2026 Maison Park Avenue. Усі права захищено.</p>
+        <a href="#main-content" class="hover:text-white transition-colors">Догори &uarr;</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MOBILE NAV & CART DIALOGS -->
+  <dialog id="mobileNavDialog" closedby="any" aria-label="Мобільне меню навігації" class="pa-drawer fixed inset-y-0 right-0 ml-auto m-0 h-full w-80 max-w-[85vw] bg-[#FBF8F3] dark:bg-[#1C1512] text-[#1E1410] dark:text-[#F7F1E8] border-l border-[#E6DDD0] dark:border-[#332722] p-6 shadow-2xl">
+    <div class="flex items-center justify-between pb-5 border-b border-[#E6DDD0] dark:border-[#332722]">
+      <span class="font-serif text-xl font-bold text-[#7C2D36] dark:text-[#DDA36A]">Park Avenue</span>
+      <button id="mobileMenuCloseBtn" type="button" aria-label="Закрити меню" class="w-9 h-9 rounded-full border border-[#E6DDD0] dark:border-[#332722] flex items-center justify-center">✕</button>
+    </div>
+    <nav class="mt-6 flex flex-col gap-3 text-base font-bold">
+      <a href="index.html" class="py-2 px-3 rounded-xl hover:bg-[#F4ECE1] dark:hover:bg-[#261D19]">Головна</a>
+      <a href="menu.html" class="py-2 px-3 rounded-xl hover:bg-[#F4ECE1] dark:hover:bg-[#261D19]">Меню вітрини</a>
+      <a href="atelier.html" class="py-2 px-3 rounded-xl hover:bg-[#F4ECE1] dark:hover:bg-[#261D19]">Ательє &amp; Кава-бар</a>
+      <a href="about.html" class="py-2 px-3 rounded-xl hover:bg-[#F4ECE1] dark:hover:bg-[#261D19]">Про нас &amp; Галерея</a>
+      <a href="contacts.html" class="py-2 px-3 rounded-xl bg-[#7C2D36]/10 dark:bg-[#DDA36A]/15 text-[#7C2D36] dark:text-[#DDA36A]">Контакти</a>
+    </nav>
+  </dialog>
+
+  <dialog id="cartDialog" closedby="any" aria-labelledby="cartDialogTitle" class="pa-drawer fixed inset-y-0 right-0 ml-auto m-0 h-full w-full max-w-md bg-white dark:bg-[#1C1512] text-[#1E1410] dark:text-[#F7F1E8] border-l border-[#E6DDD0] dark:border-[#332722] p-0 shadow-2xl flex flex-col">
+    <div class="p-5 border-b border-[#E6DDD0] dark:border-[#332722] flex items-center justify-between">
+      <div>
+        <h2 id="cartDialogTitle" class="font-serif text-2xl font-bold">Ваш кошик</h2>
+        <p class="text-xs text-[#68564E] dark:text-[#BCAE9F]">Самовивіз або доставка по м. Монастирище</p>
+      </div>
+      <button id="cartCloseBtn" type="button" aria-label="Закрити кошик" class="w-9 h-9 rounded-full border border-[#E6DDD0] dark:border-[#332722] flex items-center justify-center">✕</button>
+    </div>
+    <div class="flex-1 overflow-y-auto p-5 space-y-5">
+      <div id="cartOrderReceipt" class="hidden p-4 rounded-2xl bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-400/50 text-emerald-900 dark:text-emerald-200 text-sm font-semibold">
+        <p id="cartOrderReceiptText"></p>
+      </div>
+      <div id="cartEmptyState" class="text-center py-12 space-y-4">
+        <p class="font-serif text-xl font-bold">Кошик поки порожній</p>
+        <p class="text-sm text-[#68564E] dark:text-[#BCAE9F]">Оберіть десерти в меню вітрини.</p>
+        <a href="menu.html" class="inline-flex items-center justify-center px-6 py-2.5 rounded-full bg-[#7C2D36] dark:bg-[#DDA36A] text-white dark:text-[#120D0B] text-xs font-bold">До меню</a>
+      </div>
+      <div id="cartFilledWrap" class="hidden space-y-5">
+        <div class="flex justify-end"><button id="cartClearBtn" type="button" class="text-xs font-bold text-[#68564E] dark:text-[#BCAE9F] hover:text-red-600 underline">Очистити кошик</button></div>
+        <ul id="cartItemsList" class="space-y-3"></ul>
+        <div class="grid grid-cols-2 gap-2.5 text-xs font-bold">
+          <label class="cursor-pointer p-3 rounded-xl border border-[#E6DDD0] dark:border-[#332722] flex items-center gap-2"><input type="radio" name="cart_fulfillment" value="pickup" checked class="accent-[#7C2D36]"><span>Самовивіз (0 ₴)</span></label>
+          <label class="cursor-pointer p-3 rounded-xl border border-[#E6DDD0] dark:border-[#332722] flex items-center gap-2"><input type="radio" name="cart_fulfillment" value="delivery" class="accent-[#7C2D36]"><span>Доставка (70 ₴)</span></label>
+        </div>
+        <form id="cartPromoForm" class="flex gap-2">
+          <input id="cartPromoInput" type="text" placeholder="Промокод (PARK10)" class="flex-1 px-3.5 py-2 rounded-xl border border-[#E6DDD0] dark:border-[#332722] bg-[#FBF8F3] dark:bg-[#261D19] text-sm">
+          <button type="submit" class="px-4 py-2 rounded-xl bg-[#1E1410] dark:bg-[#DDA36A] text-white dark:text-[#120D0B] text-xs font-bold">Застосувати</button>
+        </form>
+        <p id="cartPromoMsg" class="hidden text-xs"></p>
+      </div>
+    </div>
+    <div id="cartSummaryBlock" class="hidden p-5 border-t border-[#E6DDD0] dark:border-[#332722] bg-[#FBF8F3] dark:bg-[#261D19] space-y-4">
+      <div class="space-y-1.5 text-xs sm:text-sm">
+        <div class="flex justify-between"><span class="text-[#68564E] dark:text-[#BCAE9F]">Сума:</span><span id="cartSubtotal" class="font-bold">0 ₴</span></div>
+        <div id="cartDiscountRow" class="hidden flex justify-between text-emerald-700 dark:text-emerald-400"><span>Знижка:</span><span id="cartDiscountValue" class="font-bold">0 ₴</span></div>
+        <div class="flex justify-between"><span class="text-[#68564E] dark:text-[#BCAE9F]">Отримання:</span><span id="cartDeliveryValue" class="font-bold">0 ₴</span></div>
+        <div class="flex justify-between text-base font-extrabold pt-2 border-t border-[#E6DDD0] dark:border-[#332722]"><span>До сплати:</span><span id="cartTotalValue" class="text-[#7C2D36] dark:text-[#DDA36A]">0 ₴</span></div>
+      </div>
+      <form id="cartCheckoutForm" novalidate class="space-y-2.5">
+        <input id="cartCustName" type="text" required placeholder="Ваше ім'я" class="w-full px-3.5 py-2.5 rounded-xl border border-[#E6DDD0] dark:border-[#332722] bg-white dark:bg-[#1C1512] text-sm">
+        <input id="cartCustPhone" type="tel" required placeholder="+380XXXXXXXXX" class="w-full px-3.5 py-2.5 rounded-xl border border-[#E6DDD0] dark:border-[#332722] bg-white dark:bg-[#1C1512] text-sm">
+        <p id="cartCheckoutError" class="hidden text-xs font-semibold text-red-600 dark:text-red-400" role="alert"></p>
+        <button type="submit" class="w-full min-h-[44px] rounded-full bg-[#7C2D36] hover:bg-[#5F2028] dark:bg-[#DDA36A] dark:hover:bg-[#E7B684] text-white dark:text-[#120D0B] text-sm font-bold">Оформити замовлення</button>
+      </form>
+    </div>
+  </dialog>
+
+  <script src="assets/js/data-fallback.js" defer></script>
+  <script src="assets/js/core.js" defer></script>
+  <script src="assets/js/cart.js" defer></script>
+  <script src="assets/js/contacts.js" defer></script>
+  <script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>

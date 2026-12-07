@@ -1,0 +1,216 @@
+/* ==========================================================================
+   Maison Park Avenue — Editorial Patisserie & Specialty Coffee Design System
+   Light: Warm Chantilly (#FBF8F3) & Bordeaux Berry (#7C2D36)
+   Dark:  Midnight Roast (#120D0B) & Champagne Gold (#DDA36A)
+   ========================================================================== */
+
+@view-transition {
+  navigation: auto;
+}
+
+:root {
+  color-scheme: light;
+  --bg-canvas: #FBF8F3;
+  --bg-surface: #FFFFFF;
+  --bg-cream: #F4ECE1;
+  --text-main: #1E1410;
+  --text-muted: #68564E;
+  --border-subtle: #E6DDD0;
+  --accent-berry: #7C2D36;
+  --accent-berry-hover: #5F2028;
+  --accent-caramel: #9A6232;
+}
+
+html.dark {
+  color-scheme: dark;
+  --bg-canvas: #120D0B;
+  --bg-surface: #1C1512;
+  --bg-cream: #261D19;
+  --text-main: #F7F1E8;
+  --text-muted: #BCAE9F;
+  --border-subtle: #332722;
+  --accent-berry: #E5737F;
+  --accent-berry-hover: #F08D97;
+  --accent-caramel: #DDA36A;
+}
+
+/* Базова типографіка та скрол */
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-canvas);
+  color: var(--text-main);
+}
+
+body {
+  font-family: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background-color: var(--bg-canvas);
+  color: var(--text-main);
+  overflow-x: hidden;
+}
+
+/* Lock page scroll when a modal <dialog> is open */
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+
+/* Critical safety rule for native <dialog> */
+dialog:not([open]) {
+  display: none !important;
+}
+
+dialog::backdrop {
+  background: rgba(18, 13, 11, 0.65);
+  backdrop-filter: blur(4px);
+}
+
+/* Modal center dialog animation */
+dialog.pa-modal[open] {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  transition: opacity 0.22s ease, transform 0.22s ease;
+}
+
+@starting-style {
+  dialog.pa-modal[open] {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+}
+
+/* Slide-over drawer for cart & mobile menu */
+dialog.pa-drawer[open] {
+  opacity: 1;
+  transform: translateX(0);
+  transition: opacity 0.25s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@starting-style {
+  dialog.pa-drawer[open] {
+    opacity: 0;
+    transform: translateX(100%);
+  }
+}
+
+/* Skip link for keyboard accessibility */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 100;
+  padding: 0.75rem 1.25rem;
+  background: var(--accent-berry);
+  color: #ffffff;
+  font-weight: 700;
+  border-radius: 0 0 0.75rem 0;
+}
+
+.skip-link:focus {
+  left: 1rem;
+  top: 1rem;
+}
+
+/* Subtle dot/grain background accent */
+.atelier-pattern {
+  background-image: radial-gradient(rgba(124, 45, 54, 0.08) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+html.dark .atelier-pattern {
+  background-image: radial-gradient(rgba(221, 163, 106, 0.09) 1px, transparent 1px);
+}
+
+/* Status live pulse */
+@keyframes paPulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.45);
+  }
+  50% {
+    box-shadow: 0 0 0 6px rgba(34, 197, 94, 0);
+  }
+}
+
+.status-pulse {
+  animation: paPulse 2.2s infinite;
+}
+
+/* Swiper.js v11 customization */
+.reviews-swiper .swiper-slide {
+  height: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.reviews-swiper-pagination .swiper-pagination-bullet {
+  width: 10px;
+  height: 10px;
+  background-color: var(--text-muted);
+  opacity: 0.4;
+  transition: all 0.25s ease;
+}
+
+.reviews-swiper-pagination .swiper-pagination-bullet-active {
+  width: 28px !important;
+  border-radius: 9999px !important;
+  background-color: var(--accent-berry) !important;
+  opacity: 1 !important;
+}
+
+/* Fancybox v5 customization */
+.fancybox__container {
+  --fancybox-color: #FBF8F3;
+  --fancybox-bg: rgba(18, 13, 11, 0.94);
+  --fancybox-accent-color: #DDA36A;
+}
+
+/* Form validation states (:user-invalid + JS aria-invalid) */
+.pa-input {
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.pa-input:user-invalid,
+.pa-input[aria-invalid="true"] {
+  border-color: #dc2626 !important;
+}
+
+.pa-input[data-valid="true"] {
+  border-color: #16a34a !important;
+}
+
+/* Custom FAQ <details> marker */
+details.pa-faq > summary {
+  list-style: none;
+}
+
+details.pa-faq > summary::-webkit-details-marker {
+  display: none;
+}
+
+details.pa-faq[open] .faq-chevron {
+  transform: rotate(180deg);
+}
+
+/* Toast container */
+.pa-toast-enter {
+  animation: toastSlideUp 0.24s ease forwards;
+}
+
+@keyframes toastSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="uk" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>Ательє тортів, Кава-бар &amp; ШІ-Сомельє — Maison Park Avenue</title>
+  <meta name="description" content="Сконструюйте власний торт з візуальним розрізом шарів, налаштуйте specialty каву або пройдіть квіз ШІ-Сомельє десертів у Cafe Park Avenue.">
+  <link rel="canonical" href="https://samostiyna.vercel.app/atelier.html">
+  <link rel="icon" type="image/webp" href="assets/images/logo-mark.webp">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="uk_UA">
+  <meta property="og:title" content="Ательє тортів &amp; Specialty Кава-бар — Maison Park Avenue">
+  <meta property="og:description" content="Онлайн-конфігуратор тортів, конструктор кавових напоїв та персональний підбір десертів.">
+  <meta property="og:image" content="https://samostiyna.vercel.app/assets/images/coffee-atelier.webp">
+  <meta property="og:url" content="https://samostiyna.vercel.app/atelier.html">
+
+  <script>
+    (function () {
+      var saved = localStorage.getItem('parkAvenue_theme');
+      var dark = saved === 'dark' || (!saved && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      document.documentElement.classList.toggle('dark', dark);
+      var meta = document.querySelector('meta[name="color-scheme"]');
+      if (meta) meta.setAttribute('content', dark ? 'dark' : 'light');
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Manrope"', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <link rel="stylesheet" href="assets/css/main.css">
+</head>
+<body class="min-h-screen flex flex-col bg-[#FBF8F3] dark:bg-[#120D0B] text-[#1E1410] dark:text-[#F7F1E8] antialiased">
+  <a href="#main-content" class="skip-link">Перейти до основного вмісту</a>
+
+  <!-- STICKY HEADER -->
+  <header class="sticky top-0 z-40 bg-[#FBF8F3]/90 dark:bg-[#120D0B]/90 backdrop-blur-md border-b border-[#E6DDD0] dark:border-[#332722]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+      <a href="index.html" class="flex items-center gap-3 group shrink-0">
+        <img src="assets/images/logo-mark.webp" alt="Логотип Park Avenue" width="42" height="42" class="w-10 h-10 object-contain rounded-full">
+        <div>
+          <span class="font-serif text-xl sm:text-2xl font-bold tracking-tight text-[#7C2D36] dark:text-[#DDA36A] block leading-none">Park Avenue</span>
+          <span class="text-[10px] uppercase tracking-[0.2em] font-bold text-[#68564E] dark:text-[#BCAE9F] block mt-0.5">Patisserie &amp; Coffee</span>
+        </div>
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-7" aria-label="Основна навігація">
+        <a href="index.html" class="text-sm font-semibold text-[#1E1410] dark:text-[#F7F1E8] hover:text-[#7C2D36] dark:hover:text-[#DDA36A] transition-colors py-1">Головна</a>
+        <a href="menu.html" class="text-sm font-semibold text-[#1E1410] dark:text-[#F7F1E8] hover:text-[#7C2D36] dark:hover:text-[#DDA36A] transition-colors py-1">Меню вітрини</a>
+        <a href="atelier.html" aria-current="page" class="text-sm font-bold text-[#7C2D36] dark:text-[#DDA36A] border-b-2 border-[#7C2D36] dark:border-[#DDA36A] py-1">Ательє &amp; Кава-бар</a>
+        <a href="about.html" class="text-sm font-semibold text-[#1E1410] dark:text-[#F7F1E8] hover:text-[#7C2D36] dark:hover:text-[#DDA36A] transition-colors py-1">Про нас &amp; Галерея</a>
+        <a href="contacts.html" class="text-sm font-semibold text-[#1E1410] dark:text-[#F7F1E8] hover:text-[#7C2D36] dark:hover:text-[#DDA36A] transition-colors py-1">Контакти</a>
+      </nav>
+
+      <div class="flex items-center gap-2.5">
+        <button id="themeToggleBtn" type="button" aria-pressed="false" aria-label="Увімкнути темну тему оформлення" class="w-10 h-10 rounded-full border border-[#E6DDD0] dark:border-[#332722] bg-white dark:bg-[#1C1512] flex items-center justify-center text-[#1E1410] dark:text-[#DDA36A]">
+          <svg data-theme-icon="moon" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+          <svg data-theme-icon="sun" class="w-5 h-5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 3v2m0 14v2m9-9h-2M5 12H3m15.364-6.364l-1.414 1.414M7.05 16.95l-1.414 1.414m12.728 0l-1.414-1.414M7.05 7.05L5.636 5.636M12 8a4 4 0 100 8 4 4 0 000-8z"/></svg>
+        </button>
+
+        <button type="button" data-open-cart aria-label="Відкрити кошик замовлень" class="relative inline-flex items-center gap-2 min-h-[40px] px-4 py-2 rounded-full bg-[#7C2D36] hover:bg-[#5F2028] dark:bg-[#DDA36A] dark:hover:bg-[#E7B684] text-white dark:text-[#120D0B] text-xs sm:text-sm font-bold shadow-sm transition-colors">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+          <span class="hidden sm:inline">Кошик</span>
+          <span data-cart-badge class="hidden min-w-[20px] h-5 px-1.5 rounded-full bg-[#FBF8F3] dark:bg-[#120D0B] text-[#7C2D36] dark:text-[#DDA36A] text-[11px] font-extrabold inline-flex items-center justify-center">0</span>
+        </button>
+
+        <button id="mobileMenuOpenBtn" type="button" aria-label="Відкрити меню навігації" class="lg:hidden w-10 h-10 rounded-full border border-[#E6DDD0] dark:border-[#332722] bg-white dark:bg-[#1C1512] flex items-center justify-center">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="flex-1 py-10 sm:py-14">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <nav aria-label="Хлібні крихти" class="text-xs font-semibold text-[#68564E] dark:text-[#BCAE9F] mb-3">
+        <a href="index.html" class="hover:underline">Головна</a> / <span>Ательє &amp; Кава-бар</span>
+      </nav>
+
+      <div class="max-w-3xl mb-8">
+        <h1 class="font-serif text-3xl sm:text-5xl font-bold">Інтерактивне Ательє смаку</h1>
+        <p class="text-sm sm:text-base text-[#68564E] dark:text-[#BCAE9F] mt-2">Три інтерактивні інструменти з миттєвим перерахунком, візуалізацією та додаванням у кошик.</p>
+      </div>
+
+      <!-- Mode Switcher Tabs -->
+      <div role="tablist" aria-label="Інструменти ательє" class="flex flex-wrap gap-2.5 mb-10">
+        <button type="button" role="tab" aria-selected="true" data-atelier-tab="cake-builder" class="px-5 py-2.5 rounded-full text-sm font-bold border border-[#E6DDD0] dark:border-[#332722] transition-all">
+          🎂 Конструктор торта
+        </button>
+        <button type="button" role="tab" aria-selected="false" data-atelier-tab="coffee-lab" class="px-5 py-2.5 rounded-full text-sm font-bold border border-[#E6DDD0] dark:border-[#332722] transition-all">
+          ☕ Specialty Кава-бар
+        </button>
+        <button type="button" role="tab" aria-selected="false" data-atelier-tab="sommelier" class="px-5 py-2.5 rounded-full text-sm font-bold border border-[#E6DDD0] dark:border-[#332722] transition-all">
+          ✨ ШІ-Сомельє десертів
+        </button>
+      </div>
+
+      <!-- PANEL 1: CUSTOM CAKE BUILDER -->
+      <section role="tabpanel" data-atelier-panel="cake-builder" class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div class="lg:col-span-7 space-y-7 bg-white dark:bg-[#1C1512] p-6 sm:p-8 rounded-3xl border border-[#E6DDD0] dark:border-[#332722] shadow-sm">
+          <!-- Step 1: Guests & Weight -->
+          <div class="space-y-4">
+            <h2 class="font-serif text-2xl font-bold">1. Розрахунок порцій та ваги</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="cakeGuestsInput" class="block text-xs font-bold uppercase tracking-wider mb-1.5">Кількість гостей (4–60):</label>
+                <input id="cakeGuestsInput" type="number" min="4" max="60" step="1" value="8" class="pa-input w-full min-h-[44px] px-4 rounded-xl border border-[#E6DDD0] dark:border-[#332722] bg-[#FBF8F3] dark:bg-[#261D19] text-sm font-semibold">
+                <p id="cakeGuestsHint" class="text-xs text-[#68564E] dark:text-[#BCAE9F] mt-1"></p>
+                <p id="cakeGuestsError" class="hidden text-xs font-bold text-red-600 dark:text-red-400 mt-1" role="alert"></p>
+              </div>
+              <div>
+                <label for="cakeQtyInput" class="block text-xs font-bold uppercase tracking-wider mb-1.5">Кількість тортів (1–10):</label>
+                <input id="cakeQtyInput" type="number" min="1" max="10" step="1" value="1" class="pa-input w-full min-h-[44px] px-4 rounded-xl border border-[#E6DDD0] dark:border-[#332722] bg-[#FBF8F3] dark:bg-[#261D19] text-sm font-semibold">
+                <p id="cakeQtyError" class="hidden text-xs font-bold text-red-600 dark:text-red-400 mt-1" role="alert"></p>
+              </div>
+            </div>
+            <div id="cakeWeightGroup" class="grid grid-cols-1 sm:grid-cols-3 gap-3"></div>
+          </div>
+
+          <!-- Step 2: Sponge Base -->
+          <div class="space-y-3 pt-5 border-t border-[#E6DDD0] dark:border-[#332722]">
+            <h2 class="font-serif text-2xl font-bold">2. Бісквітна основа</h2>
+            <div id="cakeBaseGroup" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+          </div>
+
+          <!-- Step 3: Cream -->
+          <div class="space-y-3 pt-5 border-t border-[#E6DDD0] dark:border-[#332722]">
+            <h2 class="font-serif text-2xl font-bold">3. Крем та ягідне наповнення</h2>
+            <div id="cakeCreamGroup" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+          </div>
+
+          <!-- Step 4: Coating & Decor -->
+          <div class="space-y-4 pt-5 border-t border-[#E6DDD0] dark:border-[#332722]">
+            <h2 class="font-serif text-2xl font-bold">4. Покриття та святковий декор</h2>
+            <div id="cakeCoatingGroup" class="grid grid-cols-1 sm:grid-cols-3 gap-3"></div>
+            <div id="cakeDecorGroup" class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2"></div>
+          </div>
+
+          <!-- Step 5: Inscription & Date -->
+          <div class="space-y-4 pt-5 border-t border-[#E6DDD0] dark:border-[#332722]">
+            <h2 class="font-serif text-2xl font-bold">5. Персоналізація та дата</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="cakeInscription" class="block text-xs font-bold uppercase tracking-wider mb-1.5">Напис на шоколадній табличці:</label>
+                <input id="cakeInscription" type="text" maxlength="50" placeholder="З Днем Народження!" class="pa-input w-full min-h-[44px] px-4 rounded-xl border border-[#E6DDD0] dark:border-[#332722] bg-[#FBF8F3] dark:bg-[#261D19] text-sm">
+                <p id="cakeInscriptionError" class="hidden text-xs font-bold text-red-600 dark:text-red-400 mt-1" role="alert"></p>
+              </div>
+              <div>
+                <label for="cakeDeliveryDate" class="block text-xs font-bold uppercase tracking-wider mb-1.5">Бажана дата готовності:</label>
+                <input id="cakeDeliveryDate" type="date" class="pa-input w-full min-h-[44px] px-4 rounded-xl border border-[#E6DDD0] dark:border-[#332722] bg-[#FBF8F3] dark:bg-[#261D19] text-sm">
+                <p id="cakeDateError" class="hidden text-xs font-bold text-red-600 dark:text-red-400 mt-1" role="alert"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sticky Live Cake Cross-Section Visualizer -->
+        <aside class="lg:col-span-5 lg:sticky lg:top-24 bg-white dark:bg-[#1C1512] p-6 sm:p-8 rounded-3xl border border-[#E6DDD0] dark:border-[#332722] shadow-lg space-y-6">
+          <div class="flex items-center justify-between">
+            <span class="text-xs uppercase tracking-[0.2em] font-bold text-[#9A6232] dark:text-[#DDA36A]">Живий розріз торта</span>
+            <span id="cakePreviewPortions" class="text-xs font-bold px-3 py-1 rounded-full bg-[#F4ECE1] dark:bg-[#261D19]"></span>
+          </div>
+
+          <!-- Interactive SVG Layered Cake -->
+          <div class="bg-[#FBF8F3] dark:bg-[#261D19] rounded-2xl p-6 flex items-center justify-center border border-[#E6DDD0] dark:border-[#332722]">
+            <svg viewBox="0 0 280 200" class="w-full max-w-[260px]" aria-label="Візуалізація шарів обраного торта">
+              <!-- Plate -->
+              <ellipse cx="140" cy="178" rx="115" ry="12" fill="#E6DDD0" />
+              <!-- Berries top decor -->
+              <g id="svgCakeBerries">
+                <circle cx="95" cy="48" r="10" fill="#7C2D36" />
+                <circle cx="115" cy="44" r="9" fill="#B91C1C" />
+                <circle cx="140" cy="42" r="11" fill="#312E81" />
+                <circle cx="165" cy="44" r="9" fill="#7C2D36" />
+                <circle cx="185" cy="49" r="10" fill="#B91C1C" />
+              </g>
+              <!-- Gold accents -->
+              <g id="svgCakeGold" class="hidden">
+                <polygon points="126,35 132,45 120,45" fill="#DDA36A" />
+                <polygon points="154,36 160,46 148,46" fill="#DDA36A" />
+              </g>
+              <!-- Sponge & Cream Layers -->
+              <rect data-svg-sponge x="55" y="54" width="170" height="22" rx="4" fill="#F3DFB8" />
+              <rect data-svg-cream x="55" y="76" width="170" height="16" fill="#C95D6D" />
+              <rect data-svg-sponge x="55" y="92" width="170" height="22" fill="#F3DFB8" />
+              <rect data-svg-cream x="55" y="114" width="170" height="16" fill="#C95D6D" />
+              <rect data-svg-sponge x="55" y="130" width="170" height="24" rx="4" fill="#F3DFB8" />
+              <!-- Outer Coating Outline -->
+              <rect id="svgCakeCoating" x="51" y="50" width="178" height="108" rx="10" fill="none" stroke="#F8F3EC" stroke-width="8" />
+            </svg>
+          </div>
+
+          <div class="space-y-3 text-sm">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-[#68564E] dark:text-[#BCAE9F] block">Конфігурація:</span>
+              <p id="cakePreviewSummary" class="font-semibold mt-0.5"></p>
+            </div>
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-[#68564E] dark:text-[#BCAE9F] block">Табличка:</span>
+              <p id="cakePreviewInscription" class="italic"></p>
+            </div>
+          </div>
+
+          <div class="pt-4 border-t border-[#E6DDD0] dark:border-[#332722] flex items-end justify-between">
+            <div>
+              <span id="cakePreviewUnitPrice" class="text-xs text-[#68564E] dark:text-[#BCAE9F] block"></span>
+              <span id="cakePreviewTotalPrice" class="font-serif text-3xl font-bold text-[#7C2D36] dark:text-[#DDA36A]"></span>
+            </div>
+            <button id="addCustomCakeBtn" type="button" class="min-h-[46px] px-6 py-3 rounded-full bg-[#7C2D36] hover:bg-[#5F2028] dark:bg-[#DDA36A] dark:hover:bg-[#E7B684] text-white dark:text-[#120D0B] text-sm font-bold shadow-md transition-colors">
+              Додати в кошик
+            </button>
+          </div>
+        </aside>
+      </section>
+
+      <!-- PANEL 2: SPECIALTY COFFEE LAB -->
+      <section role="tabpanel" data-atelier-panel="coffee-lab" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div class="lg:col-span-7 space-y-6 bg-white dark:bg-[#1C1512] p-6 sm:p-8 rounded-3xl border border-[#E6DDD0] dark:border-[#332722] shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <h2 class="font-serif text-2xl font-bold">1. Напій та температура</h2>
+            <div class="inline-flex rounded-full p-1 bg-[#F4ECE1] dark:bg-[#261D19] border border-[#E6DDD0] dark:border-[#332722]">
+              <button type="button" data-coffee-temp="hot" aria-pressed="true" class="px-4 py-1.5 rounded-full text-xs font-bold bg-[#7C2D36] dark:bg-[#DDA36A] text-white dark:text-[#120D0B] transition-colors">Гарячий</button>
+              <button type="button" data-coffee-temp="iced" aria-pressed="false" class="px-4 py-1.5 rounded-full text-xs font-bold transition-colors">Айс ❄</button>
+            </div>
+          </div>
+          <div id="coffeeDrinkGroup" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+
+          <div class="pt-4 border-t border-[#E6DDD0] dark:border-[#332722] space-y-3">
+            <h2 class="font-serif text-2xl font-bold">2. Об'єм склянки</h2>
+            <div id="coffeeSizeGroup" class="grid grid-cols-1 sm:grid-cols-3 gap-3"></div>
+          </div>
+
+          <div class="pt-4 border-t border-[#E6DDD0] dark:border-[#332722] space-y-3">
+            <h2 class="font-serif text-2xl font-bold">3. Молоко (класичне / альтернативне)</h2>
+            <div id="coffeeMilkGroup" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+          </div>
+
+          <div class="pt-4 border-t border-[#E6DDD0] dark:border-[#332722] space-y-3">
+            <h2 class="font-serif text-2xl font-bold">4. Крафтові сиропи та топінги</h2>
+            <div id="coffeeSyrupGroup" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+          </div>
+        </div>
+
+        <aside class="lg:col-span-5 lg:sticky lg:top-24 bg-white dark:bg-[#1C1512] p-6 sm:p-8 rounded-3xl border border-[#E6DDD0] dark:border-[#332722] shadow-lg space-y-6">
+          <div class="flex items-center justify-between">
+            <span class="text-xs uppercase tracking-[0.2em] font-bold text-[#9A6232] dark:text-[#DDA36A]">Баланс напою</span>
+            <span id="cupIceBadge" class="hidden text-xs font-bold px-3 py-1 rounded-full bg-sky-100 text-sky-800">З льодом ❄</span>
+          </div>
+
+          <!-- Cup Visualizer -->
+          <div class="bg-[#FBF8F3] dark:bg-[#261D19] rounded-2xl p-6 flex justify-center border border-[#E6DDD0] dark:border-[#332722]">
+            <div class="relative w-36 h-48 rounded-b-[2.2rem] rounded-t-lg border-4 border-[#1E1410] dark:border-[#DDA36A] overflow-hidden flex flex-col justify-end bg-white/60">
+              <div id="cupFoamLayer" class="w-full bg-[#FAF6F0] transition-all duration-300" style="height:30%"></div>
+              <div id="cupMilkLayer" class="w-full bg-[#E8D7C3] transition-all duration-300" style="height:42%"></div>
+              <div id="cupEspressoLayer" class="w-full bg-[#3D2218] transition-all duration-300" style="height:28%"></div>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <h3 id="coffeePreviewTitle" class="font-serif text-2xl font-bold"></h3>
+            <p id="coffeePreviewDetails" class="text-xs sm:text-sm text-[#68564E] dark:text-[#BCAE9F]"></p>
+            <div class="flex gap-3 pt-2 text-xs font-bold">
+              <span id="coffeePreviewKcal" class="px-3 py-1 rounded-full bg-[#F4ECE1] dark:bg-[#261D19]"></span>
+              <span id="coffeePreviewCaffeine" class="px-3 py-1 rounded-full bg-[#F4ECE1] dark:bg-[#261D19]"></span>
+            </div>
+          </div>
+
+          <div class="pt-4 border-t border-[#E6DDD0] dark:border-[#332722] flex items-center justify-between">
+            <span id="coffeePreviewPrice" class="font-serif text-3xl font-bold text-[#7C2D36] dark:text-[#DDA36A]"></span>
+            <button id="addCustomCoffeeBtn" type="button" class="min-h-[46px] px-6 py-3 rounded-full bg-[#7C2D36] hover:bg-[#5F2028] dark:bg-[#DDA36A] dark:hover:bg-[#E7B684] text-white dark:text-[#120D0B] text-sm font-bold shadow-md transition-colors">
+              Додати напій
+            </button>
+          </div>
+        </aside>
+      </section>
+
+      <!-- PANEL 3: AI DESSERT SOMMELIER -->
+      <section role="tabpanel" data-atelier-panel="sommelier" class="hidden space-y-8">
+        <div class="bg-white dark:bg-[#1C1512] p-6 sm:p-8 rounded-3xl border border-[#E6DDD0] dark:border-[#332722] shadow-sm space-y-6">
+          <div>
+            <span class="text-xs uppercase tracking-[0.2em] font-bold text-[#9A6232] dark:text-[#DDA36A]">Інтелектуальний підбір</span>
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold mt-1">Відповідайте на 3 запитання — отримайте ідеальний десерт</h2>
+          </div>
+          <div id="sommelierQuizBox" class="space-y-6"></div>
+        </div>
+
+        <div id="sommelierResults" class="hidden"></div>
+      </section>
+    </div>
+  </main>
+
+  <!-- SHARED FOOTER -->
+  <footer class="bg-[#1E1410] dark:bg-[#0B0806] text-[#FBF8F3] pt-14 pb-10 border-t border-[#332722]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 pb-10 border-b border-white/10">
+        <div>
+          <div class="flex items-center gap-3 mb-4">
+            <img src="assets/images/logo-mark.webp" alt="Логотип Park Avenue" width="38" height="38" loading="lazy" class="w-9 h-9 rounded-full">
+            <span class="font-serif text-2xl font-bold text-[#DDA36A]">Park Avenue</span>
+          </div>
+          <p class="text-sm text-[#BCAE9F] leading-relaxed mb-4">Кав'ярня-кондитерська авторських десертів у самому серці Монастирища (вул. Соборна, 132).</p>
+          <a href="https://www.instagram.com/park.avenue.mon?hvrq=MXgzbXdseGpzdnp2Zg==" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-xs font-bold px-3.5 py-2 rounded-full bg-white/10 hover:bg-white/20 transition-colors">Instagram @park.avenue.mon</a>
+        </div>
+        <div>
+          <h3 class="font-serif text-lg font-bold mb-4 text-[#DDA36A]">Розділи сайту</h3>
+          <ul class="space-y-2.5 text-sm text-[#BCAE9F]">
+            <li><a href="index.html" class="hover:text-white transition-colors">Головна</a></li>
+            <li><a href="menu.html" class="hover:text-white transition-colors">Меню вітрини (25 позицій)</a></li>
+            <li><a href="atelier.html" class="hover:text-white transition-colors">Ательє тортів &amp; Кава-бар</a></li>
+            <li><a href="about.html" class="hover:text-white transition-colors">Про нас &amp; Галерея</a></li>
+            <li><a href="contacts.html" class="hover:text-white transition-colors">Контакти &amp; Бронювання</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="font-serif text-lg font-bold mb-4 text-[#DDA36A]">Графік та адреса</h3>
+          <ul class="space-y-2 text-sm text-[#BCAE9F]">
+            <li>вул. Соборна, 132, м. Монастирище</li>
+            <li>Щодня: 07:30 – 22:00</li>
+            <li><a href="tel:+380974582674" class="text-white font-semibold hover:underline">+380 (97) 458-26-74</a></li>
+            <li class="text-xs pt-1">Промокод на знижку 10%: <strong class="text-[#DDA36A]">PARK10</strong></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="font-serif text-lg font-bold mb-4 text-[#DDA36A]">Новини вітрини</h3>
+          <p class="text-xs text-[#BCAE9F] mb-3">Отримуйте сповіщення про сезонні десерти та святкові набори:</p>
+          <form id="newsletterForm" novalidate class="space-y-2">
+            <label for="newsletterEmail" class="sr-only">Електронна пошта</label>
+            <input type="email" id="newsletterEmail" required aria-invalid="false" placeholder="name@gmail.com" class="pa-input w-full px-3.5 py-2.5 rounded-xl bg-white/10 border border-white/20 text-sm text-white placeholder-white/45 focus:outline-none focus:border-[#DDA36A]">
+            <p id="newsletterError" class="hidden text-xs text-red-300 font-semibold" role="alert"></p>
+            <p id="newsletterStatus" class="hidden text-xs text-emerald-300 font-semibold" role="status"></p>
+            <button type="submit" class="w-full min-h-[40px] rounded-xl bg-[#DDA36A] hover:bg-[#E7B684] text-[#120D0B] text-xs font-extrabold transition-colors">Підписатися</button>
+          </form>
+        </div>
+      </div>
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#BCAE9F]">
+        <p>&copy; 2026 Maison Park Avenue. Усі права захищено.</p>
+        <a href="#main-content" class="hover:text-white transition-colors">Догори &uarr;</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MOBILE NAV & CART DIALOGS -->
+  <dialog id="mobileNavDialog" closedby="any" aria-label="Мобільне меню навігації" class="pa-drawer fixed inset-y-0 right-0 ml-auto m-0 h-full w-80 max-w-[85vw] bg-[#FBF8F3] dark:bg-[#1C1512] text-[#1E1410] dark:text-[#F7F1E8] border-l border-[#E6DDD0] dark:border-[#332722] p-6 shadow-2xl">
+    <div class="flex items-center justify-between pb-5 border-b border-[#E6DDD0] dark:border-[#332722]">
+      <span class="font-serif text-xl font-bold text-[#7C2D36] dark:text-[#DDA36A]">Park Avenue</span>
+      <button id="mobileMenuCloseBtn" type="button" aria-label="Закрити меню" class="w-9 h-9 rounded-full border border-[#E6DDD0] dark:border-[#332722] flex items-center justify-center">✕</button>
+    </div>
+    <nav class="mt-6 flex flex-col gap-3 text-base font-bold">
+      <a href="index.html" class="py-2 px-3 rounded-xl hover:bg-[#F4ECE1] dark:hover:bg-[#261D19]">Головна</a>
+      <a href="menu.html" class="py-2 px-3 rounded-xl hover:bg-[#F4ECE1] dark:hover:bg-[#261D19]">Меню вітрини</a>
+      <a href="atelier.html" class="py-2 px-3 rounded-xl bg-[#7C2D36]/10 dark:bg-[#DDA36A]/15 text-[#7C2D36] dark:text-[#DDA36A]">Ательє &amp; Кава-бар</a>
+      <a href="about.html" class="py-2 px-3 rounded-xl hover:bg-[#F4ECE1] dark:hover:bg-[#261D19]">Про нас &amp; Галерея</a>
+      <a href="contacts.html" class="py-2 px-3 rounded-xl hover:bg-[#F4ECE1] dark:hover:bg-[#261D19]">Контакти</a>
+    </nav>
+  </dialog>
+
+  <dialog id="cartDialog" closedby="any" aria-labelledby="cartDialogTitle" class="pa-drawer fixed inset-y-0 right-0 ml-auto m-0 h-full w-full max-w-md bg-white dark:bg-[#1C1512] text-[#1E1410] dark:text-[#F7F1E8] border-l border-[#E6DDD0] dark:border-[#332722] p-0 shadow-2xl flex flex-col">
+    <div class="p-5 border-b border-[#E6DDD0] dark:border-[#332722] flex items-center justify-between">
+      <div>
+        <h2 id="cartDialogTitle" class="font-serif text-2xl font-bold">Ваш кошик</h2>
+        <p class="text-xs text-[#68564E] dark:text-[#BCAE9F]">Самовивіз або доставка по м. Монастирище</p>
+      </div>
+      <button id="cartCloseBtn" type="button" aria-label="Закрити кошик" class="w-9 h-9 rounded-full border border-[#E6DDD0] dark:border-[#332722] flex items-center justify-center">✕</button>
+    </div>
+    <div class="flex-1 overflow-y-auto p-5 space-y-5">
+      <div id="cartOrderReceipt" class="hidden p-4 rounded-2xl bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-400/50 text-emerald-900 dark:text-emerald-200 text-sm font-semibold">
+        <p id="cartOrderReceiptText"></p>
+      </div>
+      <div id="cartEmptyState" class="text-center py-12 space-y-4">
+        <p class="font-serif text-xl font-bold">Кошик поки порожній</p>
+        <p class="text-sm text-[#68564E] dark:text-[#BCAE9F]">Сконструюйте торт або напій ліворуч та додайте до замовлення.</p>
+      </div>
+      <div id="cartFilledWrap" class="hidden space-y-5">
+        <div class="flex justify-end"><button id="cartClearBtn" type="button" class="text-xs font-bold text-[#68564E] dark:text-[#BCAE9F] hover:text-red-600 underline">Очистити кошик</button></div>
+        <ul id="cartItemsList" class="space-y-3"></ul>
+        <div class="grid grid-cols-2 gap-2.5 text-xs font-bold">
+          <label class="cursor-pointer p-3 rounded-xl border border-[#E6DDD0] dark:border-[#332722] flex items-center gap-2"><input type="radio" name="cart_fulfillment" value="pickup" checked class="accent-[#7C2D36]"><span>Самовивіз (0 ₴)</span></label>
+          <label class="cursor-pointer p-3 rounded-xl border border-[#E6DDD0] dark:border-[#332722] flex items-center gap-2"><input type="radio" name="cart_fulfillment" value="delivery" class="accent-[#7C2D36]"><span>Доставка (70 ₴)</span></label>
+        </div>
+        <form id="cartPromoForm" class="flex gap-2">
+          <input id="cartPromoInput" type="text" placeholder="Промокод (PARK10)" class="flex-1 px-3.5 py-2 rounded-xl border border-[#E6DDD0] dark:border-[#332722] bg-[#FBF8F3] dark:bg-[#261D19] text-sm">
+          <button type="submit" class="px-4 py-2 rounded-xl bg-[#1E1410] dark:bg-[#DDA36A] text-white dark:text-[#120D0B] text-xs font-bold">Застосувати</button>
+        </form>
+        <p id="cartPromoMsg" class="hidden text-xs"></p>
+      </div>
+    </div>
+    <div id="cartSummaryBlock" class="hidden p-5 border-t border-[#E6DDD0] dark:border-[#332722] bg-[#FBF8F3] dark:bg-[#261D19] space-y-4">
+      <div class="space-y-1.5 text-xs sm:text-sm">
+        <div class="flex justify-between"><span class="text-[#68564E] dark:text-[#BCAE9F]">Сума:</span><span id="cartSubtotal" class="font-bold">0 ₴</span></div>
+        <div id="cartDiscountRow" class="hidden flex justify-between text-emerald-700 dark:text-emerald-400"><span>Знижка:</span><span id="cartDiscountValue" class="font-bold">0 ₴</span></div>
+        <div class="flex justify-between"><span class="text-[#68564E] dark:text-[#BCAE9F]">Отримання:</span><span id="cartDeliveryValue" class="font-bold">0 ₴</span></div>
+        <div class="flex justify-between text-base font-extrabold pt-2 border-t border-[#E6DDD0] dark:border-[#332722]"><span>До сплати:</span><span id="cartTotalValue" class="text-[#7C2D36] dark:text-[#DDA36A]">0 ₴</span></div>
+      </div>
+      <form id="cartCheckoutForm" novalidate class="space-y-2.5">
+        <input id="cartCustName" type="text" required placeholder="Ваше ім'я" class="w-full px-3.5 py-2.5 rounded-xl border border-[#E6DDD0] dark:border-[#332722] bg-white dark:bg-[#1C1512] text-sm">
+        <input id="cartCustPhone" type="tel" required placeholder="+380XXXXXXXXX" class="w-full px-3.5 py-2.5 rounded-xl border border-[#E6DDD0] dark:border-[#332722] bg-white dark:bg-[#1C1512] text-sm">
+        <p id="cartCheckoutError" class="hidden text-xs font-semibold text-red-600 dark:text-red-400" role="alert"></p>
+        <button type="submit" class="w-full min-h-[44px] rounded-full bg-[#7C2D36] hover:bg-[#5F2028] dark:bg-[#DDA36A] dark:hover:bg-[#E7B684] text-white dark:text-[#120D0B] text-sm font-bold">Оформити замовлення</button>
+      </form>
+    </div>
+  </dialog>
+
+  <script src="assets/js/data-fallback.js" defer></script>
+  <script src="assets/js/core.js" defer></script>
+  <script src="assets/js/cart.js" defer></script>
+  <script src="assets/js/atelier.js" defer></script>
+  <script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>
