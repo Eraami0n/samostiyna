@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Maison Park Avenue — Menu Catalog Logic (menu.html)
+   Cafe Park Avenue — Menu Catalog Logic (menu.html)
    - Async fetch data.json (25 items)
    - Category tabs + ?category= URL sync + Favorites ♥ (localStorage)
    - Dietary/Flavor tag chips + Search (debounced) + Sort + Max Price slider
@@ -20,7 +20,7 @@
     tag: 'all',
     search: '',
     sort: 'featured',
-    maxPrice: 260
+    maxPrice: 450
   };
 
   function loadFavorites() {
@@ -376,7 +376,7 @@
     filterState.tag = 'all';
     filterState.search = '';
     filterState.sort = 'featured';
-    filterState.maxPrice = 260;
+    filterState.maxPrice = 450;
 
     const searchInput = document.getElementById('catalogSearchInput');
     const sortSelect = document.getElementById('catalogSortSelect');
@@ -385,8 +385,8 @@
 
     if (searchInput) searchInput.value = '';
     if (sortSelect) sortSelect.value = 'featured';
-    if (priceRange) priceRange.value = '260';
-    if (priceLabel) priceLabel.textContent = 'до 260 ₴';
+    if (priceRange) priceRange.value = '450';
+    if (priceLabel) priceLabel.textContent = 'до 450 ₴';
 
     renderCategoryTabs();
     renderTagChips();
@@ -433,7 +433,7 @@
     const priceLabel = document.getElementById('catalogPriceValue');
     if (priceRange && priceLabel) {
       priceRange.addEventListener('input', () => {
-        filterState.maxPrice = Number(priceRange.value) || 260;
+        filterState.maxPrice = Number(priceRange.value) || 450;
         priceLabel.textContent = `до ${filterState.maxPrice} ₴`;
         renderGrid();
       });

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Maison Park Avenue — Atelier Interactive Widgets (atelier.html)
+   Cafe Park Avenue — Atelier Interactive Widgets (atelier.html)
    1. Custom Cake Configurator with Live SVG Cross-Section & Edge Case Validation
    2. Specialty Coffee & Matcha Lab Configurator with Live Cup Visualizer
    3. AI Dessert Sommelier 3-Step Quiz

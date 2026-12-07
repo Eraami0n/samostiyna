@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Maison Park Avenue — Contacts & Table Booking Validation (contacts.html)
+   Cafe Park Avenue — Contacts & Table Booking Validation (contacts.html)
    - RegEx validation after interaction (:user-invalid + blur/submit)
    - Phone smart normalization suggestion (+380XXXXXXXXX)
    - Accessible aria-invalid & dynamic aria-describedby + native <dialog> receipt

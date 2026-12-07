@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Maison Park Avenue — Home Page Logic (index.html)
+   Cafe Park Avenue — Home Page Logic (index.html)
    - Async fetch data.json
    - Featured 6 Bestsellers rendering
    - Swiper.js v11 Reviews Carousel

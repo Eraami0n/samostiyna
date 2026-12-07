@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Maison Park Avenue — Core Runtime (Theme, Data Fetch, Navigation, Status, Toast)
+   Cafe Park Avenue — Core Runtime (Theme, Data Fetch, Navigation, Status, Toast)
    ========================================================================== */
 
 (function () {
@@ -257,7 +257,7 @@
         statusEl.textContent = `Дякуємо! Підписку для ${(emailInput.value || '').trim()} оформлено.`;
         statusEl.classList.remove('hidden');
       }
-      showToast('Ви підписалися на новинки Maison Park Avenue!');
+      showToast('Ви підписалися на новинки Cafe Park Avenue!');
       form.reset();
       emailInput.dataset.valid = '';
       emailInput.setAttribute('aria-invalid', 'false');

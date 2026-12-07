@@ -34,12 +34,12 @@ jobs:
           with open('assets/data/data.json', encoding='utf-8') as f:
               data = json.load(f)
           items = data.get('menuItems', [])
-          assert len(items) == 25, f"Expected 25 menu items, got {len(items)}"
+          assert len(items) == 36, f"Expected 36 menu items, got {len(items)}"
           for item in items:
               assert os.path.isfile(item['image']), f"Missing image: {item['image']}"
           for ext in data.get('galleryExtras', []):
               assert os.path.isfile(ext['image']), f"Missing gallery extra: {ext['image']}"
-          print("Validated 25 menu items + galleryExtras + all WebP files.")
+          print("Validated 36 menu items + galleryExtras + all WebP files.")
           EOF
 
       - name: Verify 5 HTML pages, SEO & XSS Security Gate
@@ -80,6 +80,6 @@ jobs:
         run: |
           sleep 10
           for page in "" "menu.html" "atelier.html" "about.html" "contacts.html"; do
-            curl -fsSL "https://samostiyna.vercel.app/$page" | grep -q "Maison Park Avenue"
+            curl -fsSL "https://samostiyna.vercel.app/$page" | grep -q "Cafe Park Avenue"
           done
           echo "All 5 live pages verified on https://samostiyna.vercel.app/"

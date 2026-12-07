@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Maison Park Avenue — About & Gallery Page Logic (about.html)
+   Cafe Park Avenue — About & Gallery Page Logic (about.html)
    - Renders full dessert & atelier photo gallery (29 total photos via data.json + galleryExtras)
    - Category filter tabs + Fancybox v5 lightbox
    ========================================================================== */
