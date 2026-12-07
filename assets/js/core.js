@@ -282,6 +282,54 @@
     }
   }
 
+  /**
+   * Staggered IntersectionObserver reveal for dessert cards
+   */
+  function observeDessertCards(root = document) {
+    const cards = Array.from(root.querySelectorAll('.pa-dessert-card'));
+    if (!cards.length) return;
+
+    const reduceMotion =
+      window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduceMotion || typeof IntersectionObserver === 'undefined') {
+      cards.forEach((c) => c.classList.add('is-visible'));
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.08, rootMargin: '0px 0px -24px 0px' }
+    );
+
+    cards.forEach((card, idx) => {
+      card.style.setProperty('--stagger', `${Math.min(idx % 6, 5) * 55}ms`);
+      observer.observe(card);
+    });
+  }
+
+  /**
+   * Tactile "Додано ✓" feedback for Add-to-Cart buttons
+   */
+  function flashAddedButton(btn) {
+    if (!btn) return;
+    const orig = btn.dataset.origText || btn.textContent;
+    btn.dataset.origText = orig;
+    btn.textContent = 'Додано ✓';
+    btn.classList.add('pa-btn-added');
+    clearTimeout(btn._addedTimer);
+    btn._addedTimer = setTimeout(() => {
+      btn.textContent = orig;
+      btn.classList.remove('pa-btn-added');
+    }, 900);
+  }
+
   document.addEventListener('DOMContentLoaded', () => {
     initThemeToggle();
     initLiveCafeStatus();
@@ -294,6 +342,8 @@
     fetchSiteData,
     formatPrice,
     showToast,
-    initFancybox
+    initFancybox,
+    observeDessertCards,
+    flashAddedButton
   };
 })();

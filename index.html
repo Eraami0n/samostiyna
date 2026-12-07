@@ -119,19 +119,19 @@
 
   <main id="main-content" class="flex-1">
     <!-- 1. EDITORIAL ASYMMETRIC HERO -->
-    <section class="relative overflow-hidden atelier-pattern py-12 sm:py-16 lg:py-20 border-b border-[#E6DDD0] dark:border-[#332722]">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-        <div class="lg:col-span-6 space-y-6 text-center lg:text-left">
-          <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white dark:bg-[#1C1512] border border-[#E6DDD0] dark:border-[#332722] shadow-sm text-xs sm:text-sm font-bold">
-            <span data-cafe-status-dot class="w-2.5 h-2.5 rounded-full bg-emerald-500 status-pulse"></span>
-            <span data-cafe-status-text>Відчинено зараз • 07:30 – 22:00</span>
-            <span class="text-[#68564E] dark:text-[#BCAE9F] hidden sm:inline">• Монастирище</span>
+    <section id="heroSection" class="relative overflow-hidden atelier-pattern py-12 sm:py-16 lg:py-20 border-b border-[#E6DDD0] dark:border-[#332722]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+        <div class="lg:col-span-7 space-y-6 text-center lg:text-left min-w-0 hero-reveal">
+          <div class="inline-flex items-center gap-2 px-3.5 sm:px-4 py-1.5 rounded-full bg-white dark:bg-[#1C1512] border border-[#E6DDD0] dark:border-[#332722] shadow-sm text-[11px] sm:text-xs md:text-sm font-bold max-w-full">
+            <span data-cafe-status-dot class="w-2.5 h-2.5 rounded-full bg-emerald-500 status-pulse shrink-0"></span>
+            <span data-cafe-status-text class="hero-nowrap whitespace-nowrap">Відчинено зараз • 07:30 – 22:00</span>
+            <span class="hero-nowrap whitespace-nowrap text-[#68564E] dark:text-[#BCAE9F] hidden sm:inline">• Монастирище</span>
           </div>
 
-          <h1 class="font-serif text-4xl sm:text-5xl xl:text-6xl font-bold leading-[1.12] tracking-tight">
-            Кондитерська-ательє
-            <span class="block italic font-semibold text-[#7C2D36] dark:text-[#DDA36A] mt-2 min-h-[1.3em]">
-              <span id="typedHeroAccent">авторських мусових десертів</span>
+          <h1 class="font-serif font-bold tracking-tight">
+            <span class="hero-nowrap block whitespace-nowrap text-[clamp(1.6rem,4.5vw,3.1rem)] lg:text-[clamp(2.05rem,2.85vw,3.25rem)] leading-[1.18]">Кондитерська-ательє</span>
+            <span class="hero-nowrap block italic font-semibold text-[#7C2D36] dark:text-[#DDA36A] mt-1.5 whitespace-nowrap text-[clamp(1.35rem,4.1vw,2.65rem)] lg:text-[clamp(1.75rem,2.5vw,2.8rem)] leading-[1.2] min-h-[1.25em]">
+              <span id="typedHeroAccent">авторських десертів</span>
             </span>
           </h1>
 
@@ -140,39 +140,68 @@
           </p>
 
           <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5 pt-2">
-            <a href="menu.html" class="w-full sm:w-auto inline-flex items-center justify-center min-h-[48px] px-7 py-3 rounded-full bg-[#7C2D36] hover:bg-[#5F2028] dark:bg-[#DDA36A] dark:hover:bg-[#E7B684] text-white dark:text-[#120D0B] font-bold text-sm sm:text-base shadow-md transition-all">
+            <a href="menu.html" class="hero-nowrap whitespace-nowrap w-full sm:w-auto inline-flex items-center justify-center min-h-[48px] px-7 py-3 rounded-full bg-[#7C2D36] hover:bg-[#5F2028] dark:bg-[#DDA36A] dark:hover:bg-[#E7B684] text-white dark:text-[#120D0B] font-bold text-sm sm:text-base shadow-md transition-all">
               Переглянути вітрину (36)
             </a>
-            <a href="atelier.html" class="w-full sm:w-auto inline-flex items-center justify-center min-h-[48px] px-7 py-3 rounded-full bg-white dark:bg-[#1C1512] border border-[#E6DDD0] dark:border-[#332722] hover:border-[#7C2D36] dark:hover:border-[#DDA36A] font-bold text-sm sm:text-base transition-all">
+            <a href="atelier.html" class="hero-nowrap whitespace-nowrap w-full sm:w-auto inline-flex items-center justify-center min-h-[48px] px-7 py-3 rounded-full bg-white dark:bg-[#1C1512] border border-[#E6DDD0] dark:border-[#332722] hover:border-[#7C2D36] dark:hover:border-[#DDA36A] font-bold text-sm sm:text-base transition-all">
               Створити торт чи напій
             </a>
           </div>
 
           <!-- Trust Metrics -->
-          <div class="grid grid-cols-3 gap-4 pt-6 border-t border-[#E6DDD0] dark:border-[#332722] max-w-lg mx-auto lg:mx-0">
+          <div class="grid grid-cols-3 gap-2 sm:gap-4 pt-6 border-t border-[#E6DDD0] dark:border-[#332722] max-w-lg mx-auto lg:mx-0">
             <div>
-              <span class="font-serif text-2xl sm:text-3xl font-bold text-[#7C2D36] dark:text-[#DDA36A] block">36+</span>
-              <span class="text-xs text-[#68564E] dark:text-[#BCAE9F] font-semibold">Позицій щодня</span>
+              <span class="hero-nowrap whitespace-nowrap font-serif text-xl sm:text-3xl font-bold text-[#7C2D36] dark:text-[#DDA36A] block">36+</span>
+              <span class="hero-nowrap whitespace-nowrap text-[10.5px] sm:text-xs text-[#68564E] dark:text-[#BCAE9F] font-semibold block">Позицій щодня</span>
             </div>
             <div>
-              <span class="font-serif text-2xl sm:text-3xl font-bold text-[#7C2D36] dark:text-[#DDA36A] block">1 800+</span>
-              <span class="text-xs text-[#68564E] dark:text-[#BCAE9F] font-semibold">Святкових тортів</span>
+              <span class="hero-nowrap whitespace-nowrap font-serif text-xl sm:text-3xl font-bold text-[#7C2D36] dark:text-[#DDA36A] block">1 800+</span>
+              <span class="hero-nowrap whitespace-nowrap text-[10.5px] sm:text-xs text-[#68564E] dark:text-[#BCAE9F] font-semibold block">Святкових тортів</span>
             </div>
             <div>
-              <span class="font-serif text-2xl sm:text-3xl font-bold text-[#7C2D36] dark:text-[#DDA36A] block">4.5 ★</span>
-              <span class="text-xs text-[#68564E] dark:text-[#BCAE9F] font-semibold">Google Maps</span>
+              <span class="hero-nowrap whitespace-nowrap font-serif text-xl sm:text-3xl font-bold text-[#7C2D36] dark:text-[#DDA36A] block">4.5 ★</span>
+              <span class="hero-nowrap whitespace-nowrap text-[10.5px] sm:text-xs text-[#68564E] dark:text-[#BCAE9F] font-semibold block">Google Maps</span>
             </div>
           </div>
         </div>
 
-        <div class="lg:col-span-6">
+        <div class="lg:col-span-5 hero-reveal hero-reveal-delay-1">
           <div class="relative rounded-[2rem] overflow-hidden border border-[#E6DDD0] dark:border-[#332722] shadow-2xl bg-[#F4ECE1] dark:bg-[#1C1512]">
             <img src="assets/images/hero-atelier.webp" alt="Авторський торт Сент-Оноре та корпусний десерт Малина в Cafe Park Avenue" width="1200" height="900" fetchpriority="high" decoding="async" class="w-full h-auto object-cover">
-            <div class="absolute bottom-4 left-4 right-4 sm:right-auto sm:max-w-xs bg-white/92 dark:bg-[#1C1512]/92 backdrop-blur-md p-4 rounded-2xl border border-[#E6DDD0] dark:border-[#332722] shadow-lg">
-              <p class="text-[11px] uppercase tracking-widest font-bold text-[#9A6232] dark:text-[#DDA36A]">Свіжа випічка з 07:30</p>
-              <p class="font-serif text-base font-bold mt-0.5">Торт «Сент-Оноре» &amp; Малиновий мус</p>
+            <div class="hero-reveal hero-reveal-delay-2 absolute bottom-4 left-4 right-4 sm:right-auto sm:max-w-sm bg-white/92 dark:bg-[#1C1512]/92 backdrop-blur-md px-4 py-3.5 rounded-2xl border border-[#E6DDD0] dark:border-[#332722] shadow-lg">
+              <p class="hero-nowrap whitespace-nowrap text-[10px] sm:text-[11px] uppercase tracking-widest font-bold text-[#9A6232] dark:text-[#DDA36A]">Свіжа випічка з 07:30</p>
+              <p class="hero-nowrap whitespace-nowrap font-serif text-xs sm:text-sm md:text-base font-bold mt-0.5">Торт «Сент-Оноре» &amp; Малиновий мус</p>
             </div>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 1.5. INTERACTIVE DESSERT CAROUSEL (SWIPER.JS v11 + ANIMATIONS) -->
+    <section id="dessertCarouselSection" class="py-14 sm:py-20 bg-[#F4ECE1]/60 dark:bg-[#17110E] border-b border-[#E6DDD0] dark:border-[#332722] overflow-hidden">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-5 mb-8">
+          <div>
+            <span class="text-xs uppercase tracking-[0.2em] font-bold text-[#9A6232] dark:text-[#DDA36A]">Жива вітрина • Новинки &amp; Хіти</span>
+            <h2 class="font-serif text-3xl sm:text-4xl font-bold mt-1.5">Карусель авторських десертів</h2>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div id="carouselFilterTabs" class="flex flex-wrap gap-2" role="group" aria-label="Фільтр каруселі десертів"></div>
+            <div class="hidden sm:flex items-center gap-2 ml-2">
+              <button type="button" aria-label="Попередній десерт" class="desserts-swiper-prev w-10 h-10 rounded-full bg-white dark:bg-[#1C1512] border border-[#E6DDD0] dark:border-[#332722] shadow-sm flex items-center justify-center hover:border-[#7C2D36] dark:hover:border-[#DDA36A] transition-colors">
+                &larr;
+              </button>
+              <button type="button" aria-label="Наступний десерт" class="desserts-swiper-next w-10 h-10 rounded-full bg-white dark:bg-[#1C1512] border border-[#E6DDD0] dark:border-[#332722] shadow-sm flex items-center justify-center hover:border-[#7C2D36] dark:hover:border-[#DDA36A] transition-colors">
+                &rarr;
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="swiper desserts-swiper !pb-12">
+          <div id="dessertsSwiperWrapper" class="swiper-wrapper"></div>
+          <div class="desserts-swiper-pagination flex justify-center mt-6"></div>
         </div>
       </div>
     </section>

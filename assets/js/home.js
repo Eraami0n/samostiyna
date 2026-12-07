@@ -1,13 +1,17 @@
 /* ==========================================================================
    Cafe Park Avenue — Home Page Logic (index.html)
    - Async fetch data.json
+   - Interactive Dessert Showcase Carousel (Swiper.js v11 + filter tabs + animations)
    - Featured 6 Bestsellers rendering
    - Swiper.js v11 Reviews Carousel
-   - Typed.js Hero accent (respecting prefers-reduced-motion)
+   - Typed.js Hero accent (single-line phrases, respecting prefers-reduced-motion)
    ========================================================================== */
 
 (function () {
   'use strict';
+
+  let dessertsSwiper = null;
+  const CAROUSEL_STAR_IDS = [27, 31, 26, 28, 33, 29, 30, 32, 1, 8, 13, 17, 35, 36];
 
   function initHeroTyped() {
     const target = document.getElementById('typedHeroAccent');
@@ -18,10 +22,11 @@
 
     new window.Typed('#typedHeroAccent', {
       strings: [
-        'авторських мусових десертів',
-        'святкових тортів на замовлення',
-        'ранкових круасанів та specialty кави',
-        'скульптурних корпусних тістечок'
+        'авторських десертів',
+        'святкових тортів',
+        'корпусних тістечок',
+        'французької випічки',
+        'specialty кави'
       ],
       typeSpeed: 48,
       backSpeed: 28,
@@ -31,18 +36,19 @@
     });
   }
 
-  function createFeaturedCard(item) {
+  function createDessertCard(item, fancyGroup) {
     const fmt = window.ParkAvenue.formatPrice;
     const article = document.createElement('article');
     article.className =
-      'group bg-white dark:bg-[#1C1512] rounded-3xl overflow-hidden border border-[#E6DDD0] dark:border-[#332722] shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col';
+      'pa-dessert-card h-full group bg-white dark:bg-[#1C1512] rounded-3xl overflow-hidden border border-[#E6DDD0] dark:border-[#332722] shadow-sm transition-all duration-300 flex flex-col';
 
     const mediaWrap = document.createElement('div');
-    mediaWrap.className = 'relative aspect-[4/5] overflow-hidden bg-[#F4ECE1] dark:bg-[#261D19]';
+    mediaWrap.className =
+      'pa-dessert-media relative aspect-[4/5] overflow-hidden bg-[#F4ECE1] dark:bg-[#261D19]';
 
     const link = document.createElement('a');
     link.href = item.image;
-    link.setAttribute('data-fancybox', 'featured-bestsellers');
+    link.setAttribute('data-fancybox', fancyGroup);
     link.setAttribute('data-caption', `${item.title} — ${item.weight} (${fmt(item.price)})`);
     link.className = 'block w-full h-full cursor-zoom-in';
 
@@ -53,15 +59,14 @@
     img.height = 1125;
     img.loading = 'lazy';
     img.decoding = 'async';
-    img.className =
-      'w-full h-full object-cover group-hover:scale-105 transition-transform duration-500';
+    img.className = 'w-full h-full object-cover';
     link.appendChild(img);
     mediaWrap.appendChild(link);
 
     if (item.badge) {
       const badge = document.createElement('span');
       badge.className =
-        'absolute top-3.5 left-3.5 px-3 py-1 rounded-full text-xs font-bold bg-[#7C2D36] dark:bg-[#DDA36A] text-white dark:text-[#120D0B] shadow';
+        'pa-dessert-badge absolute top-3.5 left-3.5 z-10 px-3 py-1 rounded-full text-xs font-bold bg-[#7C2D36] dark:bg-[#DDA36A] text-white dark:text-[#120D0B] shadow';
       badge.textContent = item.badge;
       mediaWrap.appendChild(badge);
     }
@@ -86,7 +91,7 @@
 
     const desc = document.createElement('p');
     desc.className =
-      'text-sm text-[#68564E] dark:text-[#BCAE9F] leading-relaxed mb-5 flex-1';
+      'text-sm text-[#68564E] dark:text-[#BCAE9F] leading-relaxed mb-5 flex-1 line-clamp-3';
     desc.textContent = item.description;
 
     const footer = document.createElement('div');
@@ -111,6 +116,7 @@
         price: item.price,
         image: item.image
       });
+      window.ParkAvenue.flashAddedButton?.(addBtn);
     });
 
     footer.appendChild(price);
@@ -124,6 +130,105 @@
     article.appendChild(mediaWrap);
     article.appendChild(body);
     return article;
+  }
+
+  function initDessertCarousel(menuItems) {
+    const wrapper = document.getElementById('dessertsSwiperWrapper');
+    const tabsWrap = document.getElementById('carouselFilterTabs');
+    if (!wrapper || !tabsWrap || !Array.isArray(menuItems)) return;
+
+    const starItems = CAROUSEL_STAR_IDS.map((id) => menuItems.find((m) => m.id === id)).filter(Boolean);
+    const tabs = [
+      { id: 'all', label: `Усі зірки (${starItems.length})` },
+      { id: 'sculpted', label: 'Корпусні ілюзії' },
+      { id: 'cakes', label: 'Авторські торти' },
+      { id: 'pastry', label: 'Випічка & Еклери' }
+    ];
+    let activeFilter = 'all';
+
+    function renderTabs() {
+      tabsWrap.textContent = '';
+      tabs.forEach((t) => {
+        const active = t.id === activeFilter;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.setAttribute('aria-pressed', String(active));
+        btn.className = `px-3.5 py-1.5 rounded-full text-xs font-bold border transition-all whitespace-nowrap ${
+          active
+            ? 'bg-[#7C2D36] dark:bg-[#DDA36A] text-white dark:text-[#120D0B] border-transparent shadow-sm'
+            : 'bg-white dark:bg-[#1C1512] text-[#1E1410] dark:text-[#F7F1E8] border-[#E6DDD0] dark:border-[#332722] hover:border-[#7C2D36]'
+        }`;
+        btn.textContent = t.label;
+        btn.addEventListener('click', () => {
+          activeFilter = t.id;
+          renderTabs();
+          renderSlides();
+        });
+        tabsWrap.appendChild(btn);
+      });
+    }
+
+    function renderSlides() {
+      if (dessertsSwiper) {
+        dessertsSwiper.destroy(true, true);
+        dessertsSwiper = null;
+      }
+
+      const items =
+        activeFilter === 'all'
+          ? starItems
+          : menuItems.filter((item) => item.category === activeFilter);
+
+      wrapper.textContent = '';
+      items.forEach((item) => {
+        const slide = document.createElement('div');
+        slide.className = 'swiper-slide';
+        const card = createDessertCard(item, 'carousel-desserts');
+        card.classList.add('is-visible');
+        slide.appendChild(card);
+        wrapper.appendChild(slide);
+      });
+
+      const reduceMotion =
+        window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      if (typeof window.Swiper !== 'undefined') {
+        dessertsSwiper = new window.Swiper('.desserts-swiper', {
+          slidesPerView: 1.15,
+          spaceBetween: 16,
+          speed: 700,
+          grabCursor: true,
+          watchSlidesProgress: true,
+          loop: items.length > 4,
+          keyboard: { enabled: true },
+          autoplay: reduceMotion
+            ? false
+            : {
+                delay: 3400,
+                disableOnInteraction: false,
+                pauseOnMouseEnter: true
+              },
+          pagination: {
+            el: '.desserts-swiper-pagination',
+            clickable: true
+          },
+          navigation: {
+            nextEl: '.desserts-swiper-next',
+            prevEl: '.desserts-swiper-prev'
+          },
+          breakpoints: {
+            640: { slidesPerView: 2.2, spaceBetween: 20 },
+            1024: { slidesPerView: 3.2, spaceBetween: 24 },
+            1280: { slidesPerView: 4, spaceBetween: 24 }
+          }
+        });
+      }
+
+      window.ParkAvenue.initFancybox();
+    }
+
+    renderTabs();
+    renderSlides();
   }
 
   function renderReviews(reviews) {
@@ -207,12 +312,16 @@
     initHeroTyped();
     try {
       const data = await window.ParkAvenue.fetchSiteData();
+      initDessertCarousel(data.menuItems);
+
       const grid = document.getElementById('featuredMenuGrid');
       if (grid && Array.isArray(data.menuItems)) {
         grid.textContent = '';
         const featured = data.menuItems.filter((item) => item.featured).slice(0, 6);
-        featured.forEach((item) => grid.appendChild(createFeaturedCard(item)));
+        featured.forEach((item) => grid.appendChild(createDessertCard(item, 'featured-bestsellers')));
+        window.ParkAvenue.observeDessertCards?.(grid);
       }
+
       renderReviews(data.reviews);
       window.ParkAvenue.initFancybox();
     } catch (err) {

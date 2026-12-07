@@ -201,10 +201,10 @@
 
     const card = document.createElement('article');
     card.className =
-      'group bg-white dark:bg-[#1C1512] rounded-3xl overflow-hidden border border-[#E6DDD0] dark:border-[#332722] shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col';
+      'pa-dessert-card group bg-white dark:bg-[#1C1512] rounded-3xl overflow-hidden border border-[#E6DDD0] dark:border-[#332722] shadow-sm transition-all duration-300 flex flex-col';
 
     const media = document.createElement('div');
-    media.className = 'relative aspect-[4/5] overflow-hidden bg-[#F4ECE1] dark:bg-[#261D19]';
+    media.className = 'pa-dessert-media relative aspect-[4/5] overflow-hidden bg-[#F4ECE1] dark:bg-[#261D19]';
 
     const imgLink = document.createElement('a');
     imgLink.href = item.image;
@@ -227,7 +227,7 @@
     if (item.badge) {
       const badge = document.createElement('span');
       badge.className =
-        'absolute top-3 left-3 px-3 py-1 rounded-full text-[11px] font-bold bg-[#7C2D36] dark:bg-[#DDA36A] text-white dark:text-[#120D0B] shadow';
+        'pa-dessert-badge absolute top-3 left-3 z-10 px-3 py-1 rounded-full text-[11px] font-bold bg-[#7C2D36] dark:bg-[#DDA36A] text-white dark:text-[#120D0B] shadow';
       badge.textContent = item.badge;
       media.appendChild(badge);
     }
@@ -368,6 +368,7 @@
 
     empty.classList.add('hidden');
     items.forEach((item) => grid.appendChild(createCatalogCard(item)));
+    window.ParkAvenue.observeDessertCards?.(grid);
     window.ParkAvenue.initFancybox();
   }
 
