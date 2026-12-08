@@ -385,7 +385,10 @@
     const priceLabel = document.getElementById('catalogPriceValue');
 
     if (searchInput) searchInput.value = '';
-    if (sortSelect) sortSelect.value = 'featured';
+    if (sortSelect) {
+      sortSelect.value = 'featured';
+      window.ParkAvenue?.syncCustomSelect?.(sortSelect);
+    }
     if (priceRange) priceRange.value = '450';
     if (priceLabel) priceLabel.textContent = 'до 450 ₴';
 

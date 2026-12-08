@@ -270,7 +270,7 @@
       const totalPrice = unitPrice * qtyVal;
       const fmt = window.ParkAvenue.formatPrice;
 
-      // Update SVG fallback layer colors
+      // Update live 2D SVG cross-section layer colors & decors
       document.querySelectorAll('[data-svg-sponge]').forEach((el) => el.setAttribute('fill', base.color));
       document.querySelectorAll('[data-svg-cream]').forEach((el) => el.setAttribute('fill', cream.color));
       const coatEl = document.getElementById('svgCakeCoating');
@@ -278,19 +278,12 @@
 
       const berryGrp = document.getElementById('svgCakeBerries');
       if (berryGrp) berryGrp.classList.toggle('hidden', !cakeState.decors.has('berries'));
+      const macaronGrp = document.getElementById('svgCakeMacarons');
+      if (macaronGrp) macaronGrp.classList.toggle('hidden', !cakeState.decors.has('macarons'));
       const goldGrp = document.getElementById('svgCakeGold');
       if (goldGrp) goldGrp.classList.toggle('hidden', !cakeState.decors.has('gold'));
-
-      // Update live Three.js 3D Cake Model
-      window.ParkAvenueCake3D?.updateConfig({
-        baseColor: base.color,
-        creamColor: cream.color,
-        coatingColor: coating.color,
-        coatingId: coating.id,
-        weightKg: cakeState.weightKg,
-        decors: [...cakeState.decors],
-        inscription: (inscriptionInput.value || '').trim()
-      });
+      const candleGrp = document.getElementById('svgCakeCandles');
+      if (candleGrp) candleGrp.classList.toggle('hidden', !cakeState.decors.has('candles'));
 
       document.getElementById('cakePreviewSummary').textContent =
         `${base.title} • ${cream.title} • ${coating.title} • ${cakeState.weightKg} кг`;
@@ -366,49 +359,6 @@
         image: 'assets/images/menu/saint-honore-cake.webp'
       });
     });
-
-    // Initialize Three.js 3D Cake Studio & toolbar controls
-    function setToolbarActive(btn, active) {
-      if (!btn) return;
-      btn.setAttribute('aria-pressed', String(active));
-      btn.classList.toggle('border-[#7C2D36]', active);
-      btn.classList.toggle('dark:border-[#DDA36A]', active);
-      btn.classList.toggle('bg-[#7C2D36]/10', active);
-      btn.classList.toggle('dark:bg-[#DDA36A]/15', active);
-      btn.classList.toggle('text-[#7C2D36]', active);
-      btn.classList.toggle('dark:text-[#DDA36A]', active);
-      btn.classList.toggle('border-[#E6DDD0]', !active);
-      btn.classList.toggle('dark:border-[#332722]', !active);
-      btn.classList.toggle('bg-[#FBF8F3]', !active);
-      btn.classList.toggle('dark:bg-[#261D19]', !active);
-    }
-
-    const cake3dReady = window.ParkAvenueCake3D?.init('cake3dViewport', 'cakeSvgFallback');
-    const sliceBtn = document.getElementById('cake3dSliceBtn');
-    const rotateBtn = document.getElementById('cake3dRotateBtn');
-    const resetBtn = document.getElementById('cake3dResetBtn');
-    const snapBtn = document.getElementById('cake3dSnapBtn');
-
-    if (cake3dReady) {
-      sliceBtn?.addEventListener('click', () => {
-        const active = window.ParkAvenueCake3D.toggleSliceMode();
-        setToolbarActive(sliceBtn, active);
-      });
-      rotateBtn?.addEventListener('click', () => {
-        const active = window.ParkAvenueCake3D.toggleAutoRotate();
-        setToolbarActive(rotateBtn, active);
-      });
-      resetBtn?.addEventListener('click', () => {
-        window.ParkAvenueCake3D.resetCamera();
-      });
-      snapBtn?.addEventListener('click', () => {
-        if (window.ParkAvenueCake3D.exportSnapshot()) {
-          window.ParkAvenue?.showToast('Фото вашого 3D-торта збережено у PNG!', 'success');
-        }
-      });
-    } else {
-      [sliceBtn, rotateBtn, resetBtn, snapBtn].forEach((b) => b?.classList.add('hidden'));
-    }
 
     renderAllCakeControls();
     validateCakeInputs();

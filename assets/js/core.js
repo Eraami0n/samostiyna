@@ -330,12 +330,242 @@
     }, 900);
   }
 
+  /**
+   * Branded accessible custom dropdown select (replaces native OS select menu)
+   */
+  function createSvgIcon(pathD, className) {
+    const ns = 'http://www.w3.org/2000/svg';
+    const svg = document.createElementNS(ns, 'svg');
+    svg.setAttribute('viewBox', '0 0 24 24');
+    svg.setAttribute('fill', 'none');
+    svg.setAttribute('stroke', 'currentColor');
+    svg.setAttribute('aria-hidden', 'true');
+    svg.setAttribute('class', className);
+    const path = document.createElementNS(ns, 'path');
+    path.setAttribute('stroke-linecap', 'round');
+    path.setAttribute('stroke-linejoin', 'round');
+    path.setAttribute('stroke-width', '2.2');
+    path.setAttribute('d', pathD);
+    svg.appendChild(path);
+    return svg;
+  }
+
+  function initCustomSelects() {
+    const selects = Array.from(document.querySelectorAll('select[data-pa-select]'));
+    if (!selects.length) return;
+
+    const allMenus = [];
+
+    function closeAll(except) {
+      allMenus.forEach((ctrl) => {
+        if (ctrl !== except) ctrl.close();
+      });
+    }
+
+    selects.forEach((select, sIdx) => {
+      if (select.dataset.paSelectReady === 'true') return;
+      select.dataset.paSelectReady = 'true';
+
+      const wrap = document.createElement('div');
+      wrap.className = 'pa-select-wrap';
+      select.parentNode.insertBefore(wrap, select);
+      wrap.appendChild(select);
+
+      select.classList.add('sr-only');
+      select.tabIndex = -1;
+      select.setAttribute('aria-hidden', 'true');
+
+      const radiusClass = select.dataset.selectRadius || 'rounded-xl';
+      const menuId = `${select.id || `pa-select-${sIdx}`}-listbox`;
+
+      const trigger = document.createElement('button');
+      trigger.type = 'button';
+      trigger.className = `pa-select-trigger ${radiusClass}`;
+      trigger.setAttribute('role', 'combobox');
+      trigger.setAttribute('aria-haspopup', 'listbox');
+      trigger.setAttribute('aria-expanded', 'false');
+      trigger.setAttribute('aria-controls', menuId);
+
+      // Copy label accessibility
+      const linkedLabel = select.id ? document.querySelector(`label[for="${select.id}"]`) : null;
+      if (linkedLabel) {
+        if (!linkedLabel.id) linkedLabel.id = `${select.id}-label`;
+        trigger.setAttribute('aria-labelledby', linkedLabel.id);
+        linkedLabel.addEventListener('click', (e) => {
+          e.preventDefault();
+          trigger.focus();
+          ctrl.toggle();
+        });
+      }
+
+      const valueSpan = document.createElement('span');
+      valueSpan.className = 'truncate';
+      const chevron = createSvgIcon('M6 9l6 6 6-6', 'pa-select-chevron');
+      trigger.appendChild(valueSpan);
+      trigger.appendChild(chevron);
+
+      const menu = document.createElement('ul');
+      menu.id = menuId;
+      menu.className = 'pa-select-menu';
+      menu.setAttribute('role', 'listbox');
+      menu.tabIndex = -1;
+
+      const optionNodes = [];
+      let focusedIdx = Math.max(0, select.selectedIndex);
+
+      Array.from(select.options).forEach((opt, optIdx) => {
+        const li = document.createElement('li');
+        li.id = `${menuId}-opt-${optIdx}`;
+        li.className = 'pa-select-option';
+        li.setAttribute('role', 'option');
+        li.dataset.value = opt.value;
+
+        const text = document.createElement('span');
+        text.className = 'truncate';
+        text.textContent = opt.textContent;
+
+        const check = createSvgIcon('M5 13l4 4L19 7', 'pa-select-check');
+
+        li.appendChild(text);
+        li.appendChild(check);
+
+        li.addEventListener('click', (e) => {
+          e.stopPropagation();
+          selectByIndex(optIdx, true);
+          ctrl.close();
+          trigger.focus();
+        });
+
+        li.addEventListener('pointerenter', () => {
+          setFocusIndex(optIdx);
+        });
+
+        menu.appendChild(li);
+        optionNodes.push(li);
+      });
+
+      function setFocusIndex(idx) {
+        focusedIdx = Math.max(0, Math.min(optionNodes.length - 1, idx));
+        optionNodes.forEach((node, i) => {
+          node.classList.toggle('is-focused', i === focusedIdx);
+        });
+        if (optionNodes[focusedIdx]) {
+          trigger.setAttribute('aria-activedescendant', optionNodes[focusedIdx].id);
+        }
+      }
+
+      function syncFromNative() {
+        const curIdx = Math.max(0, select.selectedIndex);
+        const curOpt = select.options[curIdx];
+        valueSpan.textContent = curOpt ? curOpt.textContent : '';
+        optionNodes.forEach((node, i) => {
+          node.setAttribute('aria-selected', String(i === curIdx));
+        });
+        focusedIdx = curIdx;
+      }
+
+      function selectByIndex(idx, emitChange) {
+        if (idx < 0 || idx >= select.options.length) return;
+        const changed = select.selectedIndex !== idx;
+        select.selectedIndex = idx;
+        syncFromNative();
+        if (emitChange && changed) {
+          select.dispatchEvent(new Event('change', { bubbles: true }));
+        }
+      }
+
+      const ctrl = {
+        isOpen: false,
+        open() {
+          closeAll(ctrl);
+          ctrl.isOpen = true;
+          trigger.setAttribute('aria-expanded', 'true');
+          menu.classList.add('is-open');
+          setFocusIndex(Math.max(0, select.selectedIndex));
+        },
+        close() {
+          if (!ctrl.isOpen) return;
+          ctrl.isOpen = false;
+          trigger.setAttribute('aria-expanded', 'false');
+          trigger.removeAttribute('aria-activedescendant');
+          menu.classList.remove('is-open');
+          optionNodes.forEach((n) => n.classList.remove('is-focused'));
+        },
+        toggle() {
+          if (ctrl.isOpen) ctrl.close();
+          else ctrl.open();
+        },
+        sync: syncFromNative
+      };
+
+      select._paCustomSync = syncFromNative;
+      allMenus.push(ctrl);
+
+      trigger.addEventListener('click', (e) => {
+        e.stopPropagation();
+        ctrl.toggle();
+      });
+
+      trigger.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowDown') {
+          e.preventDefault();
+          if (!ctrl.isOpen) ctrl.open();
+          else setFocusIndex((focusedIdx + 1) % optionNodes.length);
+        } else if (e.key === 'ArrowUp') {
+          e.preventDefault();
+          if (!ctrl.isOpen) ctrl.open();
+          else setFocusIndex((focusedIdx - 1 + optionNodes.length) % optionNodes.length);
+        } else if (e.key === 'Home' && ctrl.isOpen) {
+          e.preventDefault();
+          setFocusIndex(0);
+        } else if (e.key === 'End' && ctrl.isOpen) {
+          e.preventDefault();
+          setFocusIndex(optionNodes.length - 1);
+        } else if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          if (!ctrl.isOpen) ctrl.open();
+          else {
+            selectByIndex(focusedIdx, true);
+            ctrl.close();
+          }
+        } else if (e.key === 'Escape' && ctrl.isOpen) {
+          e.preventDefault();
+          ctrl.close();
+        } else if (e.key === 'Tab' && ctrl.isOpen) {
+          ctrl.close();
+        }
+      });
+
+      select.addEventListener('change', syncFromNative);
+      if (select.form) {
+        select.form.addEventListener('reset', () => {
+          window.setTimeout(syncFromNative, 0);
+        });
+      }
+
+      wrap.appendChild(trigger);
+      wrap.appendChild(menu);
+      syncFromNative();
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('.pa-select-wrap')) closeAll();
+    });
+  }
+
+  function syncCustomSelect(selectEl) {
+    if (selectEl && typeof selectEl._paCustomSync === 'function') {
+      selectEl._paCustomSync();
+    }
+  }
+
   document.addEventListener('DOMContentLoaded', () => {
     initThemeToggle();
     initLiveCafeStatus();
     initMobileNav();
     initFooterNewsletter();
     initFancybox();
+    initCustomSelects();
   });
 
   window.ParkAvenue = {
@@ -344,6 +574,7 @@
     showToast,
     initFancybox,
     observeDessertCards,
-    flashAddedButton
+    flashAddedButton,
+    syncCustomSelect
   };
 })();

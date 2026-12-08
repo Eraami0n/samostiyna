@@ -77,7 +77,33 @@ dialog.pa-modal[open] {
   }
 }
 
-/* Slide-over drawer for cart & mobile menu */
+/* Slide-over drawer for cart & mobile menu (true full-height edge-to-edge) */
+dialog.pa-drawer {
+  position: fixed;
+  inset-block: 0;
+  inset-inline-end: 0;
+  inset-inline-start: auto;
+  margin: 0 0 0 auto;
+  height: 100vh;
+  height: 100dvh;
+  max-height: 100vh !important;
+  max-height: 100dvh !important;
+  max-width: min(100vw, 28rem) !important;
+}
+
+dialog#mobileNavDialog.pa-drawer {
+  max-width: min(100vw, 20rem) !important;
+}
+
+dialog.pa-drawer .overflow-y-auto {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(154, 98, 50, 0.45) transparent;
+}
+
+html.dark dialog.pa-drawer .overflow-y-auto {
+  scrollbar-color: rgba(221, 163, 106, 0.38) transparent;
+}
+
 dialog.pa-drawer[open] {
   opacity: 1;
   transform: translateX(0);
@@ -418,6 +444,152 @@ details.pa-faq[open] .faq-chevron {
 /* Toast container */
 .pa-toast-enter {
   animation: toastSlideUp 0.24s ease forwards;
+}
+
+/* ==========================================================================
+   Branded Custom Dropdown Select (replaces native OS blue menu)
+   ========================================================================== */
+.pa-select-wrap {
+  position: relative;
+  width: 100%;
+}
+
+.pa-select-trigger {
+  width: 100%;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.55rem 0.95rem;
+  background-color: var(--bg-canvas);
+  color: var(--text-main);
+  border: 1px solid var(--border-subtle);
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+html.dark .pa-select-trigger {
+  background-color: #261D19;
+}
+
+.pa-select-trigger:hover,
+.pa-select-trigger[aria-expanded="true"] {
+  border-color: var(--accent-berry);
+}
+
+html.dark .pa-select-trigger:hover,
+html.dark .pa-select-trigger[aria-expanded="true"] {
+  border-color: #DDA36A;
+}
+
+.pa-select-trigger:focus-visible {
+  outline: none;
+  border-color: var(--accent-berry);
+  box-shadow: 0 0 0 3px rgba(124, 45, 54, 0.16);
+}
+
+html.dark .pa-select-trigger:focus-visible {
+  border-color: #DDA36A;
+  box-shadow: 0 0 0 3px rgba(221, 163, 106, 0.2);
+}
+
+.pa-select-chevron {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  color: var(--text-muted);
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), color 0.2s ease;
+}
+
+.pa-select-trigger[aria-expanded="true"] .pa-select-chevron {
+  transform: rotate(180deg);
+  color: var(--accent-berry);
+}
+
+html.dark .pa-select-trigger[aria-expanded="true"] .pa-select-chevron {
+  color: #DDA36A;
+}
+
+.pa-select-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  z-index: 60;
+  margin: 0;
+  padding: 0.375rem;
+  list-style: none;
+  border-radius: 1rem;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  box-shadow: 0 18px 40px -12px rgba(30, 20, 16, 0.22);
+  opacity: 0;
+  transform: translateY(-6px) scale(0.98);
+  pointer-events: none;
+  transition: opacity 0.18s ease, transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html.dark .pa-select-menu {
+  background-color: #1C1512;
+  border-color: #3A2C26;
+  box-shadow: 0 20px 44px -10px rgba(0, 0, 0, 0.65);
+}
+
+.pa-select-menu.is-open {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+
+.pa-select-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.6rem 0.85rem;
+  border-radius: 0.7rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text-main);
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.pa-select-option:hover,
+.pa-select-option.is-focused {
+  background-color: #F4ECE1;
+}
+
+html.dark .pa-select-option:hover,
+html.dark .pa-select-option.is-focused {
+  background-color: #2A201B;
+}
+
+.pa-select-option[aria-selected="true"] {
+  background-color: rgba(124, 45, 54, 0.1);
+  color: #7C2D36;
+  font-weight: 700;
+}
+
+html.dark .pa-select-option[aria-selected="true"] {
+  background-color: rgba(221, 163, 106, 0.15);
+  color: #DDA36A;
+}
+
+.pa-select-check {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+.pa-select-option[aria-selected="true"] .pa-select-check {
+  opacity: 1;
 }
 
 @keyframes toastSlideUp {
