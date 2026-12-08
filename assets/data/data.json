@@ -1142,6 +1142,39 @@
   "coffeeBuilder": {
     "drinks": [
       {
+        "id": "espresso",
+        "title": "Еспресо",
+        "basePrice": 45,
+        "baseKcal": 5,
+        "caffeineMg": 75,
+        "baseType": "none",
+        "sizeType": "espresso",
+        "coffeeLabel": "Еспресо",
+        "middleLabel": "",
+        "foamLabel": "",
+        "coffeeRatio": 48,
+        "milkRatio": 0,
+        "foamRatio": 0,
+        "color": "#381E15",
+        "middleColor": "transparent"
+      },
+      {
+        "id": "americano",
+        "title": "Американо",
+        "basePrice": 50,
+        "baseKcal": 10,
+        "caffeineMg": 75,
+        "baseType": "none",
+        "coffeeLabel": "Еспресо",
+        "middleLabel": "Гаряча вода",
+        "foamLabel": "",
+        "coffeeRatio": 28,
+        "milkRatio": 72,
+        "foamRatio": 0,
+        "color": "#381E15",
+        "middleColor": "#B8D6E6"
+      },
+      {
         "id": "cappuccino",
         "title": "Капучино",
         "basePrice": 65,
@@ -1191,12 +1224,12 @@
       },
       {
         "id": "matcha-latte",
-        "title": "Матча-лате Церемоніальна",
+        "title": "Матча-лате",
         "basePrice": 90,
         "baseKcal": 115,
         "caffeineMg": 65,
         "baseType": "milk",
-        "coffeeLabel": "Матча Uji",
+        "coffeeLabel": "Матча",
         "middleLabel": "Молоко",
         "foamLabel": "Мікропіна",
         "coffeeRatio": 25,
@@ -1206,20 +1239,38 @@
         "middleColor": "#E9E3D0"
       },
       {
-        "id": "lavender-raf",
-        "title": "Лавандовий Раф",
-        "basePrice": 95,
-        "baseKcal": 235,
+        "id": "raf",
+        "title": "Раф",
+        "basePrice": 90,
+        "baseKcal": 230,
         "caffeineMg": 75,
         "baseType": "cream",
-        "coffeeLabel": "Еспресо + лаванда",
+        "coffeeLabel": "Еспресо",
         "middleLabel": "Вершки",
         "foamLabel": "Вершкова піна",
         "coffeeRatio": 22,
         "milkRatio": 56,
         "foamRatio": 22,
-        "color": "#5A394E",
+        "color": "#3D2218",
         "middleColor": "#F3E1BE"
+      }
+    ],
+    "espressoSizes": [
+      {
+        "id": "30",
+        "label": "30 мл (Одинарний)",
+        "priceAdd": 0,
+        "kcalMult": 1.0,
+        "caffeineAdd": 0,
+        "coffeeRatio": 48
+      },
+      {
+        "id": "60",
+        "label": "60 мл (Допіо)",
+        "priceAdd": 20,
+        "kcalMult": 2.0,
+        "caffeineAdd": 75,
+        "coffeeRatio": 68
       }
     ],
     "sizes": [

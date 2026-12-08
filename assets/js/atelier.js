@@ -380,10 +380,18 @@
     const creamList = cfg.creams?.length
       ? cfg.creams
       : [{ id: 'cream-10', title: 'Вершки класичні 10%', priceAdd: 0, kcalAdd: 0 }];
+    const espressoSizes = cfg.espressoSizes?.length
+      ? cfg.espressoSizes
+      : [
+          { id: '30', label: '30 мл (Одинарний)', priceAdd: 0, kcalMult: 1, caffeineAdd: 0, coffeeRatio: 48 },
+          { id: '60', label: '60 мл (Допіо)', priceAdd: 20, kcalMult: 2, caffeineAdd: 75, coffeeRatio: 68 }
+        ];
 
+    const defaultDrink = cfg.drinks.find((d) => d.id === 'cappuccino') || cfg.drinks[0];
     const coffeeState = {
-      drinkId: cfg.drinks[0].id,
+      drinkId: defaultDrink.id,
       sizeId: cfg.sizes[1].id,
+      espressoSizeId: espressoSizes[0].id,
       milkId: cfg.milks[0].id,
       creamId: creamList[0].id,
       syrups: new Set(),
@@ -396,6 +404,14 @@
 
     function isCreamDrink(drink) {
       return drink.baseType === 'cream';
+    }
+
+    function isBlackDrink(drink) {
+      return drink.baseType === 'none';
+    }
+
+    function isEspressoDrink(drink) {
+      return drink.sizeType === 'espresso';
     }
 
     function renderRadioList(container, items, name, currentVal, labelFn) {
@@ -474,20 +490,24 @@
       });
     }
 
-    function renderLayersLegend(drink, foamColor, middleColor, coffeeColor) {
+    function renderLayersLegend(drink, foamColor, middleColor, coffeeColor, coffeeVisualRatio) {
       const legend = document.getElementById('cupLayersLegend');
       if (!legend) return;
       legend.textContent = '';
 
-      const items = [
-        { label: drink.coffeeLabel || 'Еспресо', ratio: drink.coffeeRatio, color: coffeeColor },
-        {
-          label: drink.middleLabel || (isCreamDrink(drink) ? 'Вершки' : 'Молоко'),
-          ratio: drink.milkRatio,
-          color: middleColor
-        },
-        { label: drink.foamLabel || 'Піна', ratio: drink.foamRatio, color: foamColor }
-      ];
+      const isPureEspresso = isEspressoDrink(drink);
+      const middleLabel =
+        drink.id === 'americano' && coffeeState.temp === 'iced'
+          ? 'Холодна вода + лід'
+          : drink.middleLabel || (isCreamDrink(drink) ? 'Вершки' : 'Молоко');
+
+      const items = isPureEspresso
+        ? [{ label: drink.coffeeLabel || 'Еспресо', ratio: 100, color: coffeeColor }]
+        : [
+            { label: drink.coffeeLabel || 'Еспресо', ratio: coffeeVisualRatio, color: coffeeColor },
+            { label: middleLabel, ratio: drink.milkRatio, color: middleColor },
+            { label: drink.foamLabel || 'Піна', ratio: drink.foamRatio, color: foamColor }
+          ];
 
       items.forEach((entry) => {
         if (!entry.ratio) return;
@@ -511,10 +531,16 @@
     function updateCoffeePreview() {
       const drink = getActiveDrink();
       const usesCream = isCreamDrink(drink);
-      const size = cfg.sizes.find((s) => s.id === coffeeState.sizeId) || cfg.sizes[1];
-      const baseDairy = usesCream
-        ? creamList.find((c) => c.id === coffeeState.creamId) || creamList[0]
-        : cfg.milks.find((m) => m.id === coffeeState.milkId) || cfg.milks[0];
+      const isBlack = isBlackDrink(drink);
+      const isEsp = isEspressoDrink(drink);
+      const size = isEsp
+        ? espressoSizes.find((s) => s.id === coffeeState.espressoSizeId) || espressoSizes[0]
+        : cfg.sizes.find((s) => s.id === coffeeState.sizeId) || cfg.sizes[1];
+      const baseDairy = isBlack
+        ? null
+        : usesCream
+          ? creamList.find((c) => c.id === coffeeState.creamId) || creamList[0]
+          : cfg.milks.find((m) => m.id === coffeeState.milkId) || cfg.milks[0];
 
       let syrupPrice = 0;
       let syrupKcal = 0;
@@ -531,9 +557,11 @@
         }
       });
 
-      const price = drink.basePrice + size.priceAdd + baseDairy.priceAdd + syrupPrice;
-      const kcal = Math.max(15, Math.round(drink.baseKcal * size.kcalMult + baseDairy.kcalAdd + syrupKcal));
-      const caffeine = drink.caffeineMg + syrupCaff;
+      const dairyPrice = baseDairy ? baseDairy.priceAdd : 0;
+      const dairyKcal = baseDairy ? baseDairy.kcalAdd : 0;
+      const price = drink.basePrice + size.priceAdd + dairyPrice + syrupPrice;
+      const kcal = Math.max(5, Math.round(drink.baseKcal * size.kcalMult + dairyKcal + syrupKcal));
+      const caffeine = drink.caffeineMg + (size.caffeineAdd || 0) + syrupCaff;
 
       // Update cup visual layers & exact chart proportions
       const foamLayer = document.getElementById('cupFoamLayer');
@@ -544,59 +572,95 @@
       const coffeeColor = drink.color || '#3D2218';
       const middleColor = drink.middleColor || (usesCream ? '#F3E1BE' : '#E8D4BE');
       const foamColor = usesCream ? '#FFF6E5' : '#FAF6F0';
+      const coffeeVisualRatio = isEsp && size.coffeeRatio ? size.coffeeRatio : drink.coffeeRatio;
 
       if (foamLayer && milkLayer && espressoLayer) {
         foamLayer.style.height = `${drink.foamRatio}%`;
         foamLayer.style.backgroundColor = foamColor;
+        foamLayer.classList.toggle('border-b', drink.foamRatio > 0);
         milkLayer.style.height = `${drink.milkRatio}%`;
         milkLayer.style.backgroundColor = middleColor;
-        espressoLayer.style.height = `${drink.coffeeRatio}%`;
+        milkLayer.classList.toggle('border-b', drink.milkRatio > 0);
+        espressoLayer.style.height = `${coffeeVisualRatio}%`;
         espressoLayer.style.backgroundColor = coffeeColor;
       }
-      renderLayersLegend(drink, foamColor, middleColor, coffeeColor);
+      renderLayersLegend(drink, foamColor, middleColor, coffeeColor, coffeeVisualRatio);
 
       if (iceBadge) {
         iceBadge.classList.toggle('hidden', coffeeState.temp !== 'iced');
       }
 
-      const basePrefix = usesCream ? 'Основа' : 'Молоко';
+      const baseLine = isBlack
+        ? drink.id === 'americano'
+          ? coffeeState.temp === 'iced'
+            ? 'Чорна кава з холодною водою та льодом'
+            : 'Чорна кава на гарячій воді'
+          : 'Чистий еспресо (100% Арабіка)'
+        : `${usesCream ? 'Основа' : 'Молоко'}: ${baseDairy.title}`;
+
       document.getElementById('coffeePreviewTitle').textContent =
         `${coffeeState.temp === 'iced' ? 'Айс ' : ''}${drink.title} • ${size.label}`;
       document.getElementById('coffeePreviewDetails').textContent =
-        `${basePrefix}: ${baseDairy.title}${syrupTitles.length ? ` • Додатки: ${syrupTitles.join(', ')}` : ''}`;
+        `${baseLine}${syrupTitles.length ? ` • Додатки: ${syrupTitles.join(', ')}` : ''}`;
       document.getElementById('coffeePreviewPrice').textContent = window.ParkAvenue.formatPrice(price);
       document.getElementById('coffeePreviewKcal').textContent = `${kcal} ккал`;
       document.getElementById('coffeePreviewCaffeine').textContent = `${caffeine} мг кофеїну`;
 
-      return { drink, size, baseDairy, usesCream, syrupTitles, price };
+      return { drink, size, baseDairy, isBlack, syrupTitles, price };
     }
 
     function renderAllCoffeeControls() {
       const drink = getActiveDrink();
       const usesCream = isCreamDrink(drink);
+      const isBlack = isBlackDrink(drink);
+      const isEsp = isEspressoDrink(drink);
       const baseHeading = document.getElementById('coffeeBaseHeading');
       const baseNote = document.getElementById('coffeeBaseNote');
 
       if (baseHeading) {
-        baseHeading.textContent = usesCream
-          ? '3. Вершки для Рафу (класичні / альтернативні)'
-          : '3. Молоко (класичне / альтернативне)';
+        if (isBlack) {
+          baseHeading.textContent = '3. Основа напою';
+        } else if (usesCream) {
+          baseHeading.textContent = '3. Вершки для Рафу (класичні / альтернативні)';
+        } else {
+          baseHeading.textContent = '3. Молоко (класичне / альтернативне)';
+        }
       }
       if (baseNote) {
-        baseNote.classList.toggle('hidden', !usesCream);
+        if (usesCream) {
+          baseNote.textContent =
+            'Раф традиційно готується на вершках, збитих парою разом з еспресо — не на молоці.';
+          baseNote.classList.remove('hidden');
+        } else if (isBlack) {
+          baseNote.textContent =
+            drink.id === 'americano'
+              ? 'Американо готується з еспресо та води без молока й вершків.'
+              : 'Класичний еспресо готується без молока та вершків.';
+          baseNote.classList.remove('hidden');
+        } else {
+          baseNote.classList.add('hidden');
+        }
       }
 
+      milkGroup.classList.toggle('hidden', isBlack);
+
       renderRadioList(drinkGroup, cfg.drinks, 'coffee_drink', coffeeState.drinkId, (d) => `${d.basePrice} ₴`);
-      renderRadioList(sizeGroup, cfg.sizes, 'coffee_size', coffeeState.sizeId, (s) =>
-        s.priceAdd > 0 ? `+${s.priceAdd} ₴` : 'База'
-      );
       renderRadioList(
-        milkGroup,
-        usesCream ? creamList : cfg.milks,
-        'coffee_milk',
-        usesCream ? coffeeState.creamId : coffeeState.milkId,
-        (m) => (m.priceAdd > 0 ? `+${m.priceAdd} ₴` : '0 ₴')
+        sizeGroup,
+        isEsp ? espressoSizes : cfg.sizes,
+        'coffee_size',
+        isEsp ? coffeeState.espressoSizeId : coffeeState.sizeId,
+        (s) => (s.priceAdd > 0 ? `+${s.priceAdd} ₴` : 'База')
       );
+      if (!isBlack) {
+        renderRadioList(
+          milkGroup,
+          usesCream ? creamList : cfg.milks,
+          'coffee_milk',
+          usesCream ? coffeeState.creamId : coffeeState.milkId,
+          (m) => (m.priceAdd > 0 ? `+${m.priceAdd} ₴` : '0 ₴')
+        );
+      }
       renderSyrups();
     }
 
@@ -606,7 +670,11 @@
       updateCoffeePreview();
     });
     sizeGroup.addEventListener('change', (e) => {
-      coffeeState.sizeId = e.target.value;
+      if (isEspressoDrink(getActiveDrink())) {
+        coffeeState.espressoSizeId = e.target.value;
+      } else {
+        coffeeState.sizeId = e.target.value;
+      }
       renderAllCoffeeControls();
       updateCoffeePreview();
     });
@@ -636,11 +704,16 @@
     });
 
     addBtn.addEventListener('click', () => {
-      const { drink, size, baseDairy, syrupTitles, price } = updateCoffeePreview();
+      const { drink, size, baseDairy, isBlack, syrupTitles, price } = updateCoffeePreview();
       const title = `${coffeeState.temp === 'iced' ? 'Айс ' : ''}${drink.title} • ${size.label}`;
-      const subtitle = `${baseDairy.title}${syrupTitles.length ? ` • ${syrupTitles.join(', ')}` : ''}`;
+      const basePart = isBlack
+        ? drink.id === 'americano'
+          ? 'Чорна кава на воді'
+          : 'Чистий еспресо'
+        : baseDairy.title;
+      const subtitle = `${basePart}${syrupTitles.length ? ` • ${syrupTitles.join(', ')}` : ''}`;
       window.ParkAvenueCart?.addItem({
-        key: `coffee-${drink.id}-${size.id}-${baseDairy.id}-${coffeeState.temp}-${syrupTitles.join('-')}`,
+        key: `coffee-${drink.id}-${size.id}-${baseDairy ? baseDairy.id : 'black'}-${coffeeState.temp}-${syrupTitles.join('-')}`,
         id: Date.now(),
         title,
         subtitle,
