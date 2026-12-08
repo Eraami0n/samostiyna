@@ -1,7 +1,7 @@
 /* ==========================================================================
    Cafe Park Avenue — Atelier Interactive Widgets (atelier.html)
    1. Custom Cake Configurator with Live SVG Cross-Section & Edge Case Validation
-   2. Specialty Coffee & Matcha Lab Configurator with Live Cup Visualizer
+   2. Coffee & Matcha Bar Configurator with Live Cup Visualizer
    3. AI Dessert Sommelier 3-Step Quiz
    ========================================================================== */
 
@@ -366,7 +366,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     2. SPECIALTY COFFEE & MATCHA LAB
+     2. COFFEE & MATCHA BAR
      ------------------------------------------------------------------------ */
   function initCoffeeBuilder(cfg) {
     const drinkGroup = document.getElementById('coffeeDrinkGroup');

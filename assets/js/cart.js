@@ -1,6 +1,6 @@
 /* ==========================================================================
    Cafe Park Avenue — Cross-Page Shopping Cart (<dialog> + localStorage)
-   Supports standard menu items + custom cakes & specialty drinks from Atelier
+   Supports standard menu items + custom cakes & coffee bar drinks
    ========================================================================== */
 
 (function () {
