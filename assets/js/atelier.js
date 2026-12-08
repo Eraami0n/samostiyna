@@ -1,6 +1,6 @@
 /* ==========================================================================
    Cafe Park Avenue — Atelier Interactive Widgets (atelier.html)
-   1. Custom Cake Configurator with Live SVG Cross-Section & Edge Case Validation
+   1. Custom Cake Configurator with Live Summary & Edge Case Validation
    2. Coffee & Matcha Bar Configurator with Live Cup Visualizer
    3. AI Dessert Sommelier 3-Step Quiz
    ========================================================================== */
@@ -270,29 +270,29 @@
       const totalPrice = unitPrice * qtyVal;
       const fmt = window.ParkAvenue.formatPrice;
 
-      // Update live 2D SVG cross-section layer colors & decors
-      document.querySelectorAll('[data-svg-sponge]').forEach((el) => el.setAttribute('fill', base.color));
-      document.querySelectorAll('[data-svg-cream]').forEach((el) => el.setAttribute('fill', cream.color));
-      const coatEl = document.getElementById('svgCakeCoating');
-      if (coatEl) coatEl.setAttribute('stroke', coating.color);
+      const decorTitles = [...cakeState.decors]
+        .map((id) => cfg.decors.find((x) => x.id === id)?.title)
+        .filter(Boolean);
 
-      const berryGrp = document.getElementById('svgCakeBerries');
-      if (berryGrp) berryGrp.classList.toggle('hidden', !cakeState.decors.has('berries'));
-      const macaronGrp = document.getElementById('svgCakeMacarons');
-      if (macaronGrp) macaronGrp.classList.toggle('hidden', !cakeState.decors.has('macarons'));
-      const goldGrp = document.getElementById('svgCakeGold');
-      if (goldGrp) goldGrp.classList.toggle('hidden', !cakeState.decors.has('gold'));
-      const candleGrp = document.getElementById('svgCakeCandles');
-      if (candleGrp) candleGrp.classList.toggle('hidden', !cakeState.decors.has('candles'));
+      const setTxt = (id, val) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = val;
+      };
+      setTxt('cakeSpecBase', base.title);
+      setTxt('cakeSpecCream', cream.title);
+      setTxt('cakeSpecCoating', coating.title);
+      setTxt('cakeSpecWeight', `${cakeState.weightKg} кг${qtyVal > 1 ? ` × ${qtyVal} шт.` : ''}`);
+      setTxt('cakeSpecDecor', decorTitles.length ? decorTitles.join(', ') : 'Без додаткового декору');
+      setTxt('cakeSpecDate', dateInput && dateInput.value ? dateInput.value : 'За домовленістю');
 
-      document.getElementById('cakePreviewSummary').textContent =
-        `${base.title} • ${cream.title} • ${coating.title} • ${cakeState.weightKg} кг`;
-      document.getElementById('cakePreviewInscription').textContent =
-        (inscriptionInput.value || '').trim() || 'Без напису';
-      document.getElementById('cakePreviewUnitPrice').textContent = `${fmt(unitPrice)} / шт.`;
-      document.getElementById('cakePreviewTotalPrice').textContent = fmt(totalPrice);
-      document.getElementById('cakePreviewPortions').textContent =
-        `≈ ${Math.round((cakeState.weightKg * 1000) / cfg.gramsPerGuest)} порцій по ${cfg.gramsPerGuest} г`;
+      setTxt('cakePreviewSummary', `${base.title} • ${cream.title} • ${coating.title} • ${cakeState.weightKg} кг`);
+      setTxt('cakePreviewInscription', (inscriptionInput.value || '').trim() || 'Без напису');
+      setTxt('cakePreviewUnitPrice', `${fmt(unitPrice)} / шт.`);
+      setTxt('cakePreviewTotalPrice', fmt(totalPrice));
+      setTxt(
+        'cakePreviewPortions',
+        `≈ ${Math.round((cakeState.weightKg * 1000) / cfg.gramsPerGuest)} порцій по ${cfg.gramsPerGuest} г`
+      );
 
       return { base, cream, coating, unitPrice, qtyVal };
     }
