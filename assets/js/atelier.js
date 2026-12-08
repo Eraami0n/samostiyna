@@ -377,13 +377,26 @@
     const addBtn = document.getElementById('addCustomCoffeeBtn');
     if (!drinkGroup || !sizeGroup || !milkGroup || !syrupGroup) return;
 
+    const creamList = cfg.creams?.length
+      ? cfg.creams
+      : [{ id: 'cream-10', title: 'Вершки класичні 10%', priceAdd: 0, kcalAdd: 0 }];
+
     const coffeeState = {
       drinkId: cfg.drinks[0].id,
       sizeId: cfg.sizes[1].id,
       milkId: cfg.milks[0].id,
+      creamId: creamList[0].id,
       syrups: new Set(),
       temp: 'hot'
     };
+
+    function getActiveDrink() {
+      return cfg.drinks.find((d) => d.id === coffeeState.drinkId) || cfg.drinks[0];
+    }
+
+    function isCreamDrink(drink) {
+      return drink.baseType === 'cream';
+    }
 
     function renderRadioList(container, items, name, currentVal, labelFn) {
       container.textContent = '';
@@ -461,10 +474,47 @@
       });
     }
 
+    function renderLayersLegend(drink, foamColor, middleColor, coffeeColor) {
+      const legend = document.getElementById('cupLayersLegend');
+      if (!legend) return;
+      legend.textContent = '';
+
+      const items = [
+        { label: drink.coffeeLabel || 'Еспресо', ratio: drink.coffeeRatio, color: coffeeColor },
+        {
+          label: drink.middleLabel || (isCreamDrink(drink) ? 'Вершки' : 'Молоко'),
+          ratio: drink.milkRatio,
+          color: middleColor
+        },
+        { label: drink.foamLabel || 'Піна', ratio: drink.foamRatio, color: foamColor }
+      ];
+
+      items.forEach((entry) => {
+        if (!entry.ratio) return;
+        const pill = document.createElement('span');
+        pill.className =
+          'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white dark:bg-[#1C1512] border border-[#E6DDD0] dark:border-[#332722] text-[#1E1410] dark:text-[#F7F1E8]';
+
+        const dot = document.createElement('span');
+        dot.className = 'w-2.5 h-2.5 rounded-full border border-black/15 shrink-0';
+        dot.style.backgroundColor = entry.color;
+
+        const txt = document.createElement('span');
+        txt.textContent = `${entry.label} ${entry.ratio}%`;
+
+        pill.appendChild(dot);
+        pill.appendChild(txt);
+        legend.appendChild(pill);
+      });
+    }
+
     function updateCoffeePreview() {
-      const drink = cfg.drinks.find((d) => d.id === coffeeState.drinkId) || cfg.drinks[0];
+      const drink = getActiveDrink();
+      const usesCream = isCreamDrink(drink);
       const size = cfg.sizes.find((s) => s.id === coffeeState.sizeId) || cfg.sizes[1];
-      const milk = cfg.milks.find((m) => m.id === coffeeState.milkId) || cfg.milks[0];
+      const baseDairy = usesCream
+        ? creamList.find((c) => c.id === coffeeState.creamId) || creamList[0]
+        : cfg.milks.find((m) => m.id === coffeeState.milkId) || cfg.milks[0];
 
       let syrupPrice = 0;
       let syrupKcal = 0;
@@ -481,44 +531,71 @@
         }
       });
 
-      const price = drink.basePrice + size.priceAdd + milk.priceAdd + syrupPrice;
-      const kcal = Math.max(15, Math.round(drink.baseKcal * size.kcalMult + milk.kcalAdd + syrupKcal));
+      const price = drink.basePrice + size.priceAdd + baseDairy.priceAdd + syrupPrice;
+      const kcal = Math.max(15, Math.round(drink.baseKcal * size.kcalMult + baseDairy.kcalAdd + syrupKcal));
       const caffeine = drink.caffeineMg + syrupCaff;
 
-      // Update cup visual layers
+      // Update cup visual layers & exact chart proportions
       const foamLayer = document.getElementById('cupFoamLayer');
       const milkLayer = document.getElementById('cupMilkLayer');
       const espressoLayer = document.getElementById('cupEspressoLayer');
       const iceBadge = document.getElementById('cupIceBadge');
 
+      const coffeeColor = drink.color || '#3D2218';
+      const middleColor = drink.middleColor || (usesCream ? '#F3E1BE' : '#E8D4BE');
+      const foamColor = usesCream ? '#FFF6E5' : '#FAF6F0';
+
       if (foamLayer && milkLayer && espressoLayer) {
         foamLayer.style.height = `${drink.foamRatio}%`;
+        foamLayer.style.backgroundColor = foamColor;
         milkLayer.style.height = `${drink.milkRatio}%`;
+        milkLayer.style.backgroundColor = middleColor;
         espressoLayer.style.height = `${drink.coffeeRatio}%`;
-        espressoLayer.style.backgroundColor = drink.color || '#3D2218';
+        espressoLayer.style.backgroundColor = coffeeColor;
       }
+      renderLayersLegend(drink, foamColor, middleColor, coffeeColor);
+
       if (iceBadge) {
         iceBadge.classList.toggle('hidden', coffeeState.temp !== 'iced');
       }
 
+      const basePrefix = usesCream ? 'Основа' : 'Молоко';
       document.getElementById('coffeePreviewTitle').textContent =
-        `${coffeeState.temp === 'iced' ? 'Айс ' : ''}${drink.title} (${size.label})`;
+        `${coffeeState.temp === 'iced' ? 'Айс ' : ''}${drink.title} • ${size.label}`;
       document.getElementById('coffeePreviewDetails').textContent =
-        `Молоко: ${milk.title}${syrupTitles.length ? ` • Додатки: ${syrupTitles.join(', ')}` : ''}`;
+        `${basePrefix}: ${baseDairy.title}${syrupTitles.length ? ` • Додатки: ${syrupTitles.join(', ')}` : ''}`;
       document.getElementById('coffeePreviewPrice').textContent = window.ParkAvenue.formatPrice(price);
       document.getElementById('coffeePreviewKcal').textContent = `${kcal} ккал`;
       document.getElementById('coffeePreviewCaffeine').textContent = `${caffeine} мг кофеїну`;
 
-      return { drink, size, milk, syrupTitles, price };
+      return { drink, size, baseDairy, usesCream, syrupTitles, price };
     }
 
     function renderAllCoffeeControls() {
+      const drink = getActiveDrink();
+      const usesCream = isCreamDrink(drink);
+      const baseHeading = document.getElementById('coffeeBaseHeading');
+      const baseNote = document.getElementById('coffeeBaseNote');
+
+      if (baseHeading) {
+        baseHeading.textContent = usesCream
+          ? '3. Вершки для Рафу (класичні / альтернативні)'
+          : '3. Молоко (класичне / альтернативне)';
+      }
+      if (baseNote) {
+        baseNote.classList.toggle('hidden', !usesCream);
+      }
+
       renderRadioList(drinkGroup, cfg.drinks, 'coffee_drink', coffeeState.drinkId, (d) => `${d.basePrice} ₴`);
       renderRadioList(sizeGroup, cfg.sizes, 'coffee_size', coffeeState.sizeId, (s) =>
         s.priceAdd > 0 ? `+${s.priceAdd} ₴` : 'База'
       );
-      renderRadioList(milkGroup, cfg.milks, 'coffee_milk', coffeeState.milkId, (m) =>
-        m.priceAdd > 0 ? `+${m.priceAdd} ₴` : '0 ₴'
+      renderRadioList(
+        milkGroup,
+        usesCream ? creamList : cfg.milks,
+        'coffee_milk',
+        usesCream ? coffeeState.creamId : coffeeState.milkId,
+        (m) => (m.priceAdd > 0 ? `+${m.priceAdd} ₴` : '0 ₴')
       );
       renderSyrups();
     }
@@ -534,7 +611,11 @@
       updateCoffeePreview();
     });
     milkGroup.addEventListener('change', (e) => {
-      coffeeState.milkId = e.target.value;
+      if (isCreamDrink(getActiveDrink())) {
+        coffeeState.creamId = e.target.value;
+      } else {
+        coffeeState.milkId = e.target.value;
+      }
       renderAllCoffeeControls();
       updateCoffeePreview();
     });
@@ -555,11 +636,11 @@
     });
 
     addBtn.addEventListener('click', () => {
-      const { drink, size, milk, syrupTitles, price } = updateCoffeePreview();
-      const title = `${coffeeState.temp === 'iced' ? 'Айс ' : ''}${drink.title} ${size.label}`;
-      const subtitle = `${milk.title}${syrupTitles.length ? ` • ${syrupTitles.join(', ')}` : ''}`;
+      const { drink, size, baseDairy, syrupTitles, price } = updateCoffeePreview();
+      const title = `${coffeeState.temp === 'iced' ? 'Айс ' : ''}${drink.title} • ${size.label}`;
+      const subtitle = `${baseDairy.title}${syrupTitles.length ? ` • ${syrupTitles.join(', ')}` : ''}`;
       window.ParkAvenueCart?.addItem({
-        key: `coffee-${drink.id}-${size.id}-${milk.id}-${coffeeState.temp}-${syrupTitles.join('-')}`,
+        key: `coffee-${drink.id}-${size.id}-${baseDairy.id}-${coffeeState.temp}-${syrupTitles.join('-')}`,
         id: Date.now(),
         title,
         subtitle,

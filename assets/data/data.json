@@ -1147,9 +1147,15 @@
         "basePrice": 65,
         "baseKcal": 95,
         "caffeineMg": 75,
+        "baseType": "milk",
+        "coffeeLabel": "Еспресо",
+        "middleLabel": "Молоко",
+        "foamLabel": "Піна",
         "coffeeRatio": 28,
-        "milkRatio": 42,
-        "foamRatio": 30
+        "milkRatio": 28,
+        "foamRatio": 44,
+        "color": "#3D2218",
+        "middleColor": "#E8D4BE"
       },
       {
         "id": "latte",
@@ -1157,9 +1163,15 @@
         "basePrice": 70,
         "baseKcal": 120,
         "caffeineMg": 75,
-        "coffeeRatio": 22,
-        "milkRatio": 60,
-        "foamRatio": 18
+        "baseType": "milk",
+        "coffeeLabel": "Еспресо",
+        "middleLabel": "Молоко",
+        "foamLabel": "Мікропіна",
+        "coffeeRatio": 25,
+        "milkRatio": 68,
+        "foamRatio": 7,
+        "color": "#3D2218",
+        "middleColor": "#E9D6C0"
       },
       {
         "id": "flat-white",
@@ -1167,9 +1179,15 @@
         "basePrice": 75,
         "baseKcal": 105,
         "caffeineMg": 145,
-        "coffeeRatio": 40,
-        "milkRatio": 48,
-        "foamRatio": 12
+        "baseType": "milk",
+        "coffeeLabel": "Подвійний еспресо",
+        "middleLabel": "Молоко",
+        "foamLabel": "Мікропіна",
+        "coffeeRatio": 50,
+        "milkRatio": 44,
+        "foamRatio": 6,
+        "color": "#381E15",
+        "middleColor": "#E5CEB4"
       },
       {
         "id": "matcha-latte",
@@ -1177,21 +1195,31 @@
         "basePrice": 90,
         "baseKcal": 115,
         "caffeineMg": 65,
+        "baseType": "milk",
+        "coffeeLabel": "Матча Uji",
+        "middleLabel": "Молоко",
+        "foamLabel": "Мікропіна",
         "coffeeRatio": 25,
-        "milkRatio": 58,
-        "foamRatio": 17,
-        "color": "#6E9155"
+        "milkRatio": 68,
+        "foamRatio": 7,
+        "color": "#5E8B42",
+        "middleColor": "#E9E3D0"
       },
       {
         "id": "lavender-raf",
         "title": "Лавандовий Раф",
         "basePrice": 95,
-        "baseKcal": 210,
+        "baseKcal": 235,
         "caffeineMg": 75,
-        "coffeeRatio": 24,
+        "baseType": "cream",
+        "coffeeLabel": "Еспресо + лаванда",
+        "middleLabel": "Вершки",
+        "foamLabel": "Вершкова піна",
+        "coffeeRatio": 22,
         "milkRatio": 56,
-        "foamRatio": 20,
-        "color": "#8C6D96"
+        "foamRatio": 22,
+        "color": "#5A394E",
+        "middleColor": "#F3E1BE"
       }
     ],
     "sizes": [
@@ -1244,6 +1272,32 @@
         "title": "Кокосове",
         "priceAdd": 25,
         "kcalAdd": 10
+      }
+    ],
+    "creams": [
+      {
+        "id": "cream-10",
+        "title": "Вершки класичні 10%",
+        "priceAdd": 0,
+        "kcalAdd": 0
+      },
+      {
+        "id": "cream-15",
+        "title": "Вершки фермерські 15%",
+        "priceAdd": 10,
+        "kcalAdd": 35
+      },
+      {
+        "id": "cream-lactose-free",
+        "title": "Вершки безлактозні 10%",
+        "priceAdd": 15,
+        "kcalAdd": -5
+      },
+      {
+        "id": "cream-coconut",
+        "title": "Кокосові вершки",
+        "priceAdd": 25,
+        "kcalAdd": 20
       }
     ],
     "syrups": [
