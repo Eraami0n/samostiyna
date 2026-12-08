@@ -2,7 +2,6 @@
    Cafe Park Avenue — Atelier Interactive Widgets (atelier.html)
    1. Custom Cake Configurator with Live Summary & Edge Case Validation
    2. Coffee & Matcha Bar Configurator with Live Cup Visualizer
-   3. AI Dessert Sommelier 3-Step Quiz
    ========================================================================== */
 
 (function () {
@@ -51,7 +50,7 @@
     });
 
     const hash = window.location.hash.replace('#', '');
-    if (hash === 'coffee-lab' || hash === 'sommelier') {
+    if (hash === 'coffee-lab') {
       activateTab(hash);
     } else {
       activateTab('cake-builder');
@@ -356,7 +355,8 @@
         subtitle,
         price: unitPrice,
         qty: qtyVal,
-        image: 'assets/images/menu/saint-honore-cake.webp'
+        icon: 'heart',
+        image: ''
       });
     });
 
@@ -726,147 +726,12 @@
     updateCoffeePreview();
   }
 
-  /* ------------------------------------------------------------------------
-     3. AI DESSERT SOMMELIER QUIZ
-     ------------------------------------------------------------------------ */
-  function initSommelierQuiz(quizSteps, menuItems) {
-    const container = document.getElementById('sommelierQuizBox');
-    const resultBox = document.getElementById('sommelierResults');
-    if (!container || !resultBox || !quizSteps?.length) return;
-
-    const answers = {};
-
-    function renderQuiz() {
-      container.textContent = '';
-      quizSteps.forEach((step, idx) => {
-        const block = document.createElement('div');
-        block.className = 'space-y-3';
-
-        const qTitle = document.createElement('h3');
-        qTitle.className = 'font-serif text-xl font-bold text-[#1E1410] dark:text-[#F7F1E8]';
-        qTitle.textContent = `${idx + 1}. ${step.question}`;
-        block.appendChild(qTitle);
-
-        const optsGrid = document.createElement('div');
-        optsGrid.className = 'grid grid-cols-1 sm:grid-cols-3 gap-3';
-
-        step.options.forEach((opt) => {
-          const active = answers[step.id]?.id === opt.id;
-          const btn = document.createElement('button');
-          btn.type = 'button';
-          btn.setAttribute('aria-pressed', String(active));
-          btn.className = `p-4 rounded-2xl border text-left text-sm font-semibold transition-all ${
-            active
-              ? 'border-[#7C2D36] dark:border-[#DDA36A] bg-[#7C2D36] dark:bg-[#DDA36A] text-white dark:text-[#120D0B] shadow-md'
-              : 'border-[#E6DDD0] dark:border-[#332722] bg-white dark:bg-[#1C1512] text-[#1E1410] dark:text-[#F7F1E8] hover:border-[#7C2D36]'
-          }`;
-          btn.textContent = opt.label;
-          btn.addEventListener('click', () => {
-            answers[step.id] = opt;
-            renderQuiz();
-            if (Object.keys(answers).length === quizSteps.length) {
-              renderRecommendations();
-            }
-          });
-          optsGrid.appendChild(btn);
-        });
-
-        block.appendChild(optsGrid);
-        container.appendChild(block);
-      });
-    }
-
-    function renderRecommendations() {
-      const selectedOpts = Object.values(answers);
-      const preferredTags = selectedOpts.flatMap((o) => o.tags || []);
-      const preferredCats = selectedOpts.flatMap((o) => o.categories || []);
-
-      const scored = menuItems
-        .map((item) => {
-          let score = item.featured ? 1 : 0;
-          item.tags.forEach((t) => {
-            if (preferredTags.includes(t)) score += 3;
-          });
-          if (preferredCats.includes(item.category)) score += 2;
-          return { item, score };
-        })
-        .sort((a, b) => b.score - a.score)
-        .slice(0, 3);
-
-      resultBox.textContent = '';
-      resultBox.classList.remove('hidden');
-
-      const heading = document.createElement('h3');
-      heading.className =
-        'font-serif text-2xl font-bold text-[#7C2D36] dark:text-[#DDA36A] mb-4';
-      heading.textContent = 'Персональна добірка від ШІ-Сомельє:';
-      resultBox.appendChild(heading);
-
-      const grid = document.createElement('div');
-      grid.className = 'grid grid-cols-1 md:grid-cols-3 gap-5';
-
-      scored.forEach(({ item }, rank) => {
-        const card = document.createElement('div');
-        card.className =
-          'bg-white dark:bg-[#1C1512] rounded-3xl overflow-hidden border border-[#E6DDD0] dark:border-[#332722] p-4 flex flex-col gap-3 shadow-sm';
-
-        const img = document.createElement('img');
-        img.src = item.image;
-        img.alt = item.title;
-        img.width = 400;
-        img.height = 500;
-        img.className = 'w-full aspect-[4/5] object-cover rounded-2xl';
-
-        const match = document.createElement('span');
-        match.className =
-          'text-xs font-extrabold uppercase tracking-wider text-[#9A6232] dark:text-[#DDA36A]';
-        match.textContent = `Рекомендація #${rank + 1} • Збіг ${Math.min(99, 86 + (3 - rank) * 4)}%`;
-
-        const title = document.createElement('h4');
-        title.className = 'font-serif text-lg font-bold text-[#1E1410] dark:text-[#F7F1E8]';
-        title.textContent = item.title;
-
-        const desc = document.createElement('p');
-        desc.className = 'text-xs text-[#68564E] dark:text-[#BCAE9F] flex-1';
-        desc.textContent = item.description;
-
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className =
-          'w-full min-h-[40px] rounded-full bg-[#7C2D36] hover:bg-[#5F2028] dark:bg-[#DDA36A] dark:hover:bg-[#E7B684] text-white dark:text-[#120D0B] text-xs font-bold transition-colors';
-        btn.textContent = `В кошик • ${window.ParkAvenue.formatPrice(item.price)}`;
-        btn.addEventListener('click', () => {
-          window.ParkAvenueCart?.addItem({
-            key: `menu-${item.id}`,
-            id: item.id,
-            title: item.title,
-            subtitle: item.weight,
-            price: item.price,
-            image: item.image
-          });
-        });
-
-        card.appendChild(img);
-        card.appendChild(match);
-        card.appendChild(title);
-        card.appendChild(desc);
-        card.appendChild(btn);
-        grid.appendChild(card);
-      });
-
-      resultBox.appendChild(grid);
-    }
-
-    renderQuiz();
-  }
-
   document.addEventListener('DOMContentLoaded', async () => {
     initTabs();
     try {
       siteData = await window.ParkAvenue.fetchSiteData();
       initCakeBuilder(siteData.cakeBuilder, siteData.cafeInfo);
       initCoffeeBuilder(siteData.coffeeBuilder);
-      initSommelierQuiz(siteData.sommelierQuiz, siteData.menuItems);
     } catch (err) {
       console.error('Atelier init error:', err);
     }

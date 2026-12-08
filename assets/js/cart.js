@@ -145,17 +145,50 @@
 
     const fmt = window.ParkAvenue?.formatPrice || ((n) => `${n} ₴`);
 
+    function createCustomCakeHeartTile(label) {
+      const box = document.createElement('div');
+      box.className =
+        'w-16 h-20 rounded-xl shrink-0 bg-[#7C2D36]/10 dark:bg-[#DDA36A]/15 border border-[#7C2D36]/25 dark:border-[#DDA36A]/30 flex items-center justify-center text-[#7C2D36] dark:text-[#DDA36A]';
+      box.setAttribute('role', 'img');
+      box.setAttribute('aria-label', label);
+
+      const ns = 'http://www.w3.org/2000/svg';
+      const svg = document.createElementNS(ns, 'svg');
+      svg.setAttribute('viewBox', '0 0 24 24');
+      svg.setAttribute('fill', 'currentColor');
+      svg.setAttribute('aria-hidden', 'true');
+      svg.setAttribute('class', 'w-8 h-8 drop-shadow-sm');
+
+      const path = document.createElementNS(ns, 'path');
+      path.setAttribute(
+        'd',
+        'M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z'
+      );
+      svg.appendChild(path);
+      box.appendChild(svg);
+      return box;
+    }
+
     state.items.forEach((item) => {
       const row = document.createElement('li');
       row.className =
         'flex gap-3.5 p-3 rounded-2xl bg-[#FBF8F3] dark:bg-[#261D19] border border-[#E6DDD0] dark:border-[#332722]';
 
-      const img = document.createElement('img');
-      img.src = item.image;
-      img.alt = item.title;
-      img.width = 64;
-      img.height = 80;
-      img.className = 'w-16 h-20 rounded-xl object-cover shrink-0 bg-[#F4ECE1] dark:bg-[#1C1512]';
+      const isCustomCake =
+        item.icon === 'heart' || String(item.key || '').startsWith('custom-cake-');
+
+      let mediaEl;
+      if (isCustomCake) {
+        mediaEl = createCustomCakeHeartTile(item.title);
+      } else {
+        const img = document.createElement('img');
+        img.src = item.image;
+        img.alt = item.title;
+        img.width = 64;
+        img.height = 80;
+        img.className = 'w-16 h-20 rounded-xl object-cover shrink-0 bg-[#F4ECE1] dark:bg-[#1C1512]';
+        mediaEl = img;
+      }
 
       const info = document.createElement('div');
       info.className = 'flex-1 min-w-0';
@@ -223,7 +256,7 @@
       bottomRow.appendChild(priceEl);
       info.appendChild(bottomRow);
 
-      row.appendChild(img);
+      row.appendChild(mediaEl);
       row.appendChild(info);
       listEl.appendChild(row);
     });
@@ -344,7 +377,16 @@
     const receiptText = document.getElementById('cartOrderReceiptText');
 
     const NAME_REGEX = /^[А-ЯІЇЄҐа-яіїєґA-Za-zʼ'`\-]{2,}(?:\s+[А-ЯІЇЄҐа-яіїєґA-Za-zʼ'`\-]{2,})*$/u;
-    const PHONE_REGEX = /^\+380\d{9}$/;
+
+    function normalizeUaPhone(raw) {
+      const cleaned = String(raw || '').trim();
+      if (!cleaned || /[^\d+\s()-]/.test(cleaned)) return null;
+      const digits = cleaned.replace(/\D/g, '');
+      if (/^380\d{9}$/.test(digits)) return `+${digits}`;
+      if (/^0\d{9}$/.test(digits)) return `+38${digits}`;
+      if (/^\d{9}$/.test(digits)) return `+380${digits}`;
+      return null;
+    }
 
     if (checkoutForm && nameInput && phoneInput && checkoutErr) {
       checkoutForm.addEventListener('submit', (e) => {
@@ -352,7 +394,7 @@
         if (state.items.length === 0) return;
 
         const name = (nameInput.value || '').trim();
-        const phone = (phoneInput.value || '').trim().replace(/[\s()-]/g, '');
+        const normalizedPhone = normalizeUaPhone(phoneInput.value);
 
         if (!NAME_REGEX.test(name)) {
           checkoutErr.textContent = "Вкажіть коректне ім'я (від 2 літер).";
@@ -363,8 +405,9 @@
         }
         nameInput.setAttribute('aria-invalid', 'false');
 
-        if (!PHONE_REGEX.test(phone)) {
-          checkoutErr.textContent = 'Телефон має бути у форматі +380XXXXXXXXX (9 цифр після +380).';
+        if (!normalizedPhone) {
+          checkoutErr.textContent =
+            'Введіть коректний номер (наприклад: 0681234567 або +380681234567).';
           checkoutErr.classList.remove('hidden');
           phoneInput.setAttribute('aria-invalid', 'true');
           phoneInput.focus();
@@ -378,7 +421,7 @@
         const fmt = window.ParkAvenue?.formatPrice || ((n) => `${n} ₴`);
 
         if (receiptBox && receiptText) {
-          receiptText.textContent = `Замовлення ${orderCode} на суму ${fmt(totals.total)} для ${name} (${phone}) прийнято! Очікуйте дзвінок менеджера протягом 10 хвилин.`;
+          receiptText.textContent = `Замовлення ${orderCode} на суму ${fmt(totals.total)} для ${name} (${normalizedPhone}) прийнято! Очікуйте дзвінок менеджера протягом 10 хвилин.`;
           receiptBox.classList.remove('hidden');
         }
 

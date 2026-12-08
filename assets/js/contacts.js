@@ -9,8 +9,17 @@
   'use strict';
 
   const NAME_REGEX = /^[А-ЯІЇЄҐа-яіїєґA-Za-zʼ'`\-]{2,}(?:\s+[А-ЯІЇЄҐа-яіїєґA-Za-zʼ'`\-]{2,})*$/u;
-  const PHONE_REGEX = /^\+380\d{9}$/;
   const EMAIL_REGEX = /^[a-zA-Z0-9._%+\-]+@[a-zA-Z0-9.\-]+\.[a-zA-Z]{2,}$/;
+
+  function normalizeUaPhone(raw) {
+    const cleaned = String(raw || '').trim();
+    if (!cleaned || /[^\d+\s()-]/.test(cleaned)) return null;
+    const digits = cleaned.replace(/\D/g, '');
+    if (/^380\d{9}$/.test(digits)) return `+${digits}`;
+    if (/^0\d{9}$/.test(digits)) return `+38${digits}`;
+    if (/^\d{9}$/.test(digits)) return `+380${digits}`;
+    return null;
+  }
 
   document.addEventListener('DOMContentLoaded', () => {
     const form = document.getElementById('contactBookingForm');
@@ -75,32 +84,17 @@
       return setFieldState(nameInput, 'bookingNameError', '');
     }
 
-    function detectPhoneSuggestion(raw) {
-      const digits = raw.replace(/\D/g, '');
-      if (/^0\d{9}$/.test(digits)) return `+38${digits}`;
-      if (/^380\d{9}$/.test(digits)) return `+${digits}`;
-      return null;
-    }
-
     function validatePhone() {
       const val = (phoneInput.value || '').trim();
-      const suggested = detectPhoneSuggestion(val);
-      if (phoneSuggestWrap && phoneSuggestBtn) {
-        if (suggested && val !== suggested) {
-          phoneSuggestBtn.textContent = `Застосувати формат ${suggested}`;
-          phoneSuggestBtn.dataset.suggested = suggested;
-          phoneSuggestWrap.classList.remove('hidden');
-        } else {
-          phoneSuggestWrap.classList.add('hidden');
-        }
-      }
+      const normalized = normalizeUaPhone(val);
+      if (phoneSuggestWrap) phoneSuggestWrap.classList.add('hidden');
 
       if (!val) return setFieldState(phoneInput, 'bookingPhoneError', 'Введіть номер телефону.');
-      if (!PHONE_REGEX.test(val)) {
+      if (!normalized) {
         return setFieldState(
           phoneInput,
           'bookingPhoneError',
-          'Формат телефону: +380XXXXXXXXX (без пробілів і дужок).'
+          'Введіть український номер (наприклад: 0681234567 або +380681234567).'
         );
       }
       return setFieldState(phoneInput, 'bookingPhoneError', '');
@@ -221,7 +215,7 @@
         summaryBox.textContent = '';
         const rows = [
           ['Гість', nameInput.value.trim()],
-          ['Телефон', phoneInput.value.trim()],
+          ['Телефон', normalizeUaPhone(phoneInput.value) || phoneInput.value.trim()],
           ['Email', emailInput.value.trim()],
           ['Тема', topicSelect.options[topicSelect.selectedIndex]?.textContent || 'Звернення'],
           ['Дата та кількість гостей', `${dateInput.value} (${guestsInput.value} ос.)`],
