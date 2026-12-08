@@ -165,53 +165,54 @@
           </div>
         </div>
 
-        <div class="lg:col-span-5 min-w-0 hero-reveal hero-reveal-delay-1">
-          <div class="relative rounded-[2rem] overflow-hidden border border-[#E6DDD0] dark:border-[#332722] shadow-2xl bg-gradient-to-b from-[#FAF3E8] to-[#EFE4D6] dark:from-[#241B17] dark:to-[#15100D]">
-            <!-- Top Badges -->
-            <div class="absolute top-4 left-4 right-4 z-10 flex items-center justify-between gap-2 pointer-events-none">
-              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/85 dark:bg-[#120D0B]/80 backdrop-blur-md border border-[#E6DDD0] dark:border-[#332722] text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wider text-[#7C2D36] dark:text-[#DDA36A]">
-                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 status-pulse"></span>
-                3D Кава-бар • 360°
-              </span>
-              <button id="heroCoffeeAddBtn" type="button" class="pointer-events-auto hero-nowrap whitespace-nowrap inline-flex items-center gap-1 px-3 py-1 rounded-full bg-[#7C2D36] hover:bg-[#5F2028] dark:bg-[#DDA36A] dark:hover:bg-[#E7B684] text-white dark:text-[#120D0B] text-[11px] font-bold shadow-md transition-colors">
-                <span>У кошик +</span>
-              </button>
-            </div>
-
-            <!-- Interactive Three.js 3D Coffee Viewport -->
-            <div id="heroCoffee3dViewport" class="w-full h-[300px] sm:h-[340px]"></div>
-
-            <!-- Graceful fallback image if WebGL is disabled -->
-            <div id="heroCoffeeFallback">
-              <img src="assets/images/hero-atelier.webp" alt="Авторський торт Сент-Оноре та корпусний десерт Малина в Cafe Park Avenue" width="1200" height="900" fetchpriority="high" decoding="async" class="w-full h-auto object-cover">
-            </div>
-
-            <!-- Floating Drag Hint -->
-            <div id="heroCoffeeDragHint" class="pointer-events-none absolute bottom-[126px] sm:bottom-[122px] left-1/2 -translate-x-1/2 z-10 px-3 py-1 rounded-full bg-[#1E1410]/80 dark:bg-[#120D0B]/85 backdrop-blur-sm text-white text-[10.5px] font-semibold whitespace-nowrap border border-white/15 transition-opacity duration-500">
-              Перетягніть чашку на 360°
-            </div>
-
-            <!-- Bottom Interactive Drink Switcher & Info Bar -->
-            <div class="relative z-10 p-3.5 sm:p-4 bg-white/90 dark:bg-[#1C1512]/90 backdrop-blur-md border-t border-[#E6DDD0] dark:border-[#332722] space-y-3">
-              <div class="flex items-center justify-between gap-2">
-                <div class="min-w-0">
-                  <p id="heroCoffeeTitle" class="hero-nowrap whitespace-nowrap font-serif text-sm sm:text-base font-bold leading-tight truncate">Specialty Капучино</p>
-                  <p id="heroCoffeeMeta" class="hero-nowrap whitespace-nowrap text-[11px] text-[#68564E] dark:text-[#BCAE9F] font-medium mt-0.5 truncate">Ефіопія Сидамо • 250 мл</p>
+        <div class="lg:col-span-5 min-w-0 hero-reveal hero-reveal-delay-1 px-2 sm:px-4">
+          <div class="max-w-[400px] mx-auto space-y-5">
+            <!-- Physical Swipeable Dessert Photo Deck -->
+            <div
+              id="heroDeckStage"
+              class="pa-deck-stage focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7C2D36] dark:focus-visible:ring-[#DDA36A] rounded-[1.75rem]"
+              tabindex="0"
+              role="region"
+              aria-roledescription="карусель карток"
+              aria-label="Інтерактивна колода хітів вітрини Cafe Park Avenue. Перетягніть картку або скористайтеся стрілками."
+            >
+              <!-- Instant LCP Skeleton Card replaced smoothly by JS deck -->
+              <article class="pa-deck-card border border-[#E6DDD0] dark:border-[#332722] bg-[#1C1512]" data-depth="0">
+                <img src="assets/images/menu/sculpted-mandarin.webp" alt="Корпусний десерт Мандарин — Cafe Park Avenue" width="900" height="1125" fetchpriority="high" decoding="async" class="w-full h-full object-cover">
+                <div class="absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-[#120D0B]/95 via-[#120D0B]/60 to-transparent"></div>
+                <div class="absolute bottom-4 inset-x-4 text-white">
+                  <p class="font-serif text-xl font-bold">Корпусний десерт «Мандарин»</p>
+                  <p class="text-xs text-white/80 mt-0.5">Свіжа вітрина Cafe Park Avenue</p>
                 </div>
-                <span id="heroCoffeePrice" class="hero-nowrap whitespace-nowrap font-serif text-lg sm:text-xl font-bold text-[#7C2D36] dark:text-[#DDA36A] shrink-0">75 ₴</span>
+              </article>
+            </div>
+
+            <!-- Deck Navigation & Progress Controls -->
+            <div class="flex items-center justify-between gap-3 pt-2">
+              <button
+                id="heroDeckPrev"
+                type="button"
+                aria-label="Попередній десерт у колоді"
+                class="w-10 h-10 rounded-full bg-white dark:bg-[#1C1512] border border-[#E6DDD0] dark:border-[#332722] hover:border-[#7C2D36] dark:hover:border-[#DDA36A] shadow-sm flex items-center justify-center text-sm font-bold transition-colors shrink-0"
+              >
+                &larr;
+              </button>
+
+              <div class="flex flex-col items-center gap-1.5 min-w-0">
+                <div id="heroDeckDots" class="flex items-center gap-1.5" role="tablist" aria-label="Вибір картки десерту"></div>
+                <p id="heroDeckHint" class="hero-nowrap whitespace-nowrap text-[11px] font-semibold text-[#68564E] dark:text-[#BCAE9F]">
+                  Свайпніть або клікніть картку • <span id="heroDeckCounter" class="font-bold text-[#7C2D36] dark:text-[#DDA36A]">1 / 7</span>
+                </p>
               </div>
 
-              <div class="grid grid-cols-3 gap-1 p-1 rounded-full bg-[#F4ECE1] dark:bg-[#261D19] border border-[#E6DDD0] dark:border-[#332722]" role="group" aria-label="Вибір 3D-напою">
-                <button type="button" data-hero-drink="cappuccino" aria-pressed="true" class="hero-nowrap whitespace-nowrap py-1.5 px-1.5 sm:px-2 rounded-full text-[10.5px] sm:text-xs font-bold transition-all bg-[#7C2D36] dark:bg-[#DDA36A] text-white dark:text-[#120D0B] shadow-sm">
-                  ☕ Капучино
-                </button>
-                <button type="button" data-hero-drink="matcha" aria-pressed="false" class="hero-nowrap whitespace-nowrap py-1.5 px-1.5 sm:px-2 rounded-full text-[10.5px] sm:text-xs font-bold transition-all text-[#1E1410] dark:text-[#F7F1E8]">
-                  🍵 Матча
-                </button>
-                <button type="button" data-hero-drink="iced" aria-pressed="false" class="hero-nowrap whitespace-nowrap py-1.5 px-1.5 sm:px-2 rounded-full text-[10.5px] sm:text-xs font-bold transition-all text-[#1E1410] dark:text-[#F7F1E8]">
-                  🧊 Айс-латте
-                </button>
-              </div>
+              <button
+                id="heroDeckNext"
+                type="button"
+                aria-label="Наступний десерт у колоді"
+                class="w-10 h-10 rounded-full bg-white dark:bg-[#1C1512] border border-[#E6DDD0] dark:border-[#332722] hover:border-[#7C2D36] dark:hover:border-[#DDA36A] shadow-sm flex items-center justify-center text-sm font-bold transition-colors shrink-0"
+              >
+                &rarr;
+              </button>
             </div>
           </div>
         </div>
@@ -510,12 +511,9 @@
     </div>
   </dialog>
 
-  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js" defer></script>
   <script src="assets/js/data-fallback.js" defer></script>
   <script src="assets/js/core.js" defer></script>
   <script src="assets/js/cart.js" defer></script>
-  <script src="assets/js/coffee3d.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.umd.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12" defer></script>
