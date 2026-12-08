@@ -46,6 +46,7 @@
     if (dateInput) {
       dateInput.min = todayStr;
       dateInput.value = todayStr;
+      window.ParkAvenue?.syncCustomDate?.(dateInput);
     }
 
     function setFieldState(input, errorId, errorMsg) {
@@ -240,7 +241,10 @@
       }
 
       form.reset();
-      if (dateInput) dateInput.value = todayStr;
+      if (dateInput) {
+        dateInput.value = todayStr;
+        window.ParkAvenue?.syncCustomDate?.(dateInput);
+      }
       if (msgCounter) msgCounter.textContent = '0 / 500';
       form.querySelectorAll('.pa-input').forEach((el) => {
         el.setAttribute('aria-invalid', 'false');

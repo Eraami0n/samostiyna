@@ -592,6 +592,251 @@ html.dark .pa-select-option[aria-selected="true"] {
   opacity: 1;
 }
 
+/* ==========================================================================
+   Branded Custom Calendar Datepicker (replaces native OS date popup)
+   ========================================================================== */
+.pa-date-wrap {
+  position: relative;
+  width: 100%;
+}
+
+.pa-date-trigger {
+  width: 100%;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.55rem 0.95rem;
+  border-radius: 0.75rem;
+  background-color: var(--bg-canvas);
+  color: var(--text-main);
+  border: 1px solid var(--border-subtle);
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+html.dark .pa-date-trigger {
+  background-color: #261D19;
+}
+
+.pa-date-trigger:hover,
+.pa-date-trigger[aria-expanded="true"] {
+  border-color: var(--accent-berry);
+}
+
+html.dark .pa-date-trigger:hover,
+html.dark .pa-date-trigger[aria-expanded="true"] {
+  border-color: #DDA36A;
+}
+
+.pa-date-trigger:focus-visible {
+  outline: none;
+  border-color: var(--accent-berry);
+  box-shadow: 0 0 0 3px rgba(124, 45, 54, 0.16);
+}
+
+html.dark .pa-date-trigger:focus-visible {
+  border-color: #DDA36A;
+  box-shadow: 0 0 0 3px rgba(221, 163, 106, 0.2);
+}
+
+.pa-date-popover {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  z-index: 65;
+  width: min(100%, 308px);
+  min-width: 276px;
+  padding: 1rem;
+  border-radius: 1.25rem;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  box-shadow: 0 22px 46px -14px rgba(30, 20, 16, 0.26);
+  opacity: 0;
+  transform: translateY(-6px) scale(0.98);
+  pointer-events: none;
+  transition: opacity 0.18s ease, transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html.dark .pa-date-popover {
+  background-color: #1C1512;
+  border-color: #3A2C26;
+  box-shadow: 0 24px 52px -12px rgba(0, 0, 0, 0.72);
+}
+
+.pa-date-popover.is-open {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+
+.pa-date-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.pa-date-month-label {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-main);
+  text-transform: capitalize;
+}
+
+.pa-date-nav-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 9999px;
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-canvas);
+  color: var(--text-main);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+}
+
+html.dark .pa-date-nav-btn {
+  background-color: #261D19;
+}
+
+.pa-date-nav-btn:hover:not(:disabled) {
+  border-color: var(--accent-berry);
+  color: var(--accent-berry);
+}
+
+html.dark .pa-date-nav-btn:hover:not(:disabled) {
+  border-color: #DDA36A;
+  color: #DDA36A;
+}
+
+.pa-date-nav-btn:disabled {
+  opacity: 0.32;
+  cursor: not-allowed;
+}
+
+.pa-date-weekdays,
+.pa-date-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 3px;
+}
+
+.pa-date-weekdays {
+  margin-bottom: 0.35rem;
+}
+
+.pa-date-weekday {
+  text-align: center;
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+  padding: 0.25rem 0;
+}
+
+.pa-date-day {
+  height: 34px;
+  border-radius: 0.65rem;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-main);
+  font-size: 0.8rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+}
+
+.pa-date-day:hover:not(:disabled):not(.is-selected) {
+  background-color: #F4ECE1;
+}
+
+html.dark .pa-date-day:hover:not(:disabled):not(.is-selected) {
+  background-color: #2A201B;
+}
+
+.pa-date-day.is-outside {
+  color: var(--text-muted);
+  opacity: 0.45;
+}
+
+.pa-date-day.is-today:not(.is-selected) {
+  border-color: rgba(124, 45, 54, 0.5);
+  color: #7C2D36;
+  font-weight: 800;
+}
+
+html.dark .pa-date-day.is-today:not(.is-selected) {
+  border-color: rgba(221, 163, 106, 0.55);
+  color: #DDA36A;
+}
+
+.pa-date-day.is-selected {
+  background-color: #7C2D36;
+  color: #FFFFFF;
+  font-weight: 800;
+  box-shadow: 0 4px 12px -4px rgba(124, 45, 54, 0.55);
+}
+
+html.dark .pa-date-day.is-selected {
+  background-color: #DDA36A;
+  color: #120D0B;
+  box-shadow: 0 4px 12px -4px rgba(221, 163, 106, 0.45);
+}
+
+.pa-date-day:disabled {
+  opacity: 0.25;
+  cursor: not-allowed;
+}
+
+.pa-date-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+  padding-top: 0.65rem;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.pa-date-quick-btn {
+  padding: 0.35rem 0.7rem;
+  border-radius: 9999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #7C2D36;
+  background-color: rgba(124, 45, 54, 0.08);
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+html.dark .pa-date-quick-btn {
+  color: #DDA36A;
+  background-color: rgba(221, 163, 106, 0.14);
+}
+
+.pa-date-quick-btn:hover {
+  background-color: rgba(124, 45, 54, 0.16);
+}
+
+html.dark .pa-date-quick-btn:hover {
+  background-color: rgba(221, 163, 106, 0.24);
+}
+
 @keyframes toastSlideUp {
   from {
     opacity: 0;

@@ -559,6 +559,353 @@
     }
   }
 
+  /**
+   * Branded Ukrainian Custom Calendar Datepicker (replaces OS <input type="date">)
+   */
+  function initCustomDatePickers() {
+    const inputs = Array.from(document.querySelectorAll('input[type="date"][data-pa-date]'));
+    if (!inputs.length) return;
+
+    const MONTHS_UK = [
+      'Січень',
+      'Лютий',
+      'Березень',
+      'Квітень',
+      'Травень',
+      'Червень',
+      'Липень',
+      'Серпень',
+      'Вересень',
+      'Жовтень',
+      'Листопад',
+      'Грудень'
+    ];
+    const MONTHS_GEN_UK = [
+      'січня',
+      'лютого',
+      'березня',
+      'квітня',
+      'травня',
+      'червня',
+      'липня',
+      'серпня',
+      'вересня',
+      'жовтня',
+      'листопада',
+      'грудня'
+    ];
+    const WEEKDAYS_UK = ['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Нд'];
+
+    function toIsoDate(d) {
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      return `${y}-${m}-${day}`;
+    }
+
+    function parseIsoDate(str) {
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(str || '')) return null;
+      const [y, m, day] = str.split('-').map(Number);
+      return new Date(y, m - 1, day);
+    }
+
+    function formatDisplayDate(str) {
+      const d = parseIsoDate(str);
+      if (!d) return 'Оберіть дату';
+      return `${d.getDate()} ${MONTHS_GEN_UK[d.getMonth()]} ${d.getFullYear()}`;
+    }
+
+    const allPickers = [];
+    function closeAll(except) {
+      allPickers.forEach((p) => {
+        if (p !== except) p.close();
+      });
+    }
+
+    inputs.forEach((input, idx) => {
+      if (input.dataset.paDateReady === 'true') return;
+      input.dataset.paDateReady = 'true';
+
+      const wrap = document.createElement('div');
+      wrap.className = 'pa-date-wrap';
+      input.parentNode.insertBefore(wrap, input);
+      wrap.appendChild(input);
+
+      input.classList.add('sr-only');
+      input.tabIndex = -1;
+      input.setAttribute('aria-hidden', 'true');
+
+      const popoverId = `${input.id || `pa-date-${idx}`}-calendar`;
+      const trigger = document.createElement('button');
+      trigger.type = 'button';
+      trigger.className = 'pa-date-trigger';
+      trigger.setAttribute('aria-haspopup', 'dialog');
+      trigger.setAttribute('aria-expanded', 'false');
+      trigger.setAttribute('aria-controls', popoverId);
+
+      const linkedLabel = input.id ? document.querySelector(`label[for="${input.id}"]`) : null;
+      if (linkedLabel) {
+        if (!linkedLabel.id) linkedLabel.id = `${input.id}-label`;
+        trigger.setAttribute('aria-labelledby', linkedLabel.id);
+        linkedLabel.addEventListener('click', (e) => {
+          e.preventDefault();
+          trigger.focus();
+          ctrl.toggle();
+        });
+      }
+
+      const valueSpan = document.createElement('span');
+      valueSpan.className = 'truncate';
+      const calIcon = createSvgIcon(
+        'M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z',
+        'w-4 h-4 shrink-0 text-[#9A6232] dark:text-[#DDA36A]'
+      );
+      trigger.appendChild(valueSpan);
+      trigger.appendChild(calIcon);
+
+      const popover = document.createElement('div');
+      popover.id = popoverId;
+      popover.className = 'pa-date-popover';
+      popover.setAttribute('role', 'dialog');
+      popover.setAttribute('aria-label', 'Вибір дати');
+
+      const head = document.createElement('div');
+      head.className = 'pa-date-head';
+
+      const prevMonthBtn = document.createElement('button');
+      prevMonthBtn.type = 'button';
+      prevMonthBtn.className = 'pa-date-nav-btn';
+      prevMonthBtn.setAttribute('aria-label', 'Попередній місяць');
+      prevMonthBtn.textContent = '←';
+
+      const monthLabel = document.createElement('span');
+      monthLabel.className = 'pa-date-month-label';
+
+      const nextMonthBtn = document.createElement('button');
+      nextMonthBtn.type = 'button';
+      nextMonthBtn.className = 'pa-date-nav-btn';
+      nextMonthBtn.setAttribute('aria-label', 'Наступний місяць');
+      nextMonthBtn.textContent = '→';
+
+      head.appendChild(prevMonthBtn);
+      head.appendChild(monthLabel);
+      head.appendChild(nextMonthBtn);
+
+      const weekdaysRow = document.createElement('div');
+      weekdaysRow.className = 'pa-date-weekdays';
+      WEEKDAYS_UK.forEach((wd) => {
+        const span = document.createElement('span');
+        span.className = 'pa-date-weekday';
+        span.textContent = wd;
+        weekdaysRow.appendChild(span);
+      });
+
+      const grid = document.createElement('div');
+      grid.className = 'pa-date-grid';
+
+      const footer = document.createElement('div');
+      footer.className = 'pa-date-footer';
+
+      const todayQuick = document.createElement('button');
+      todayQuick.type = 'button';
+      todayQuick.className = 'pa-date-quick-btn';
+      todayQuick.textContent = 'Сьогодні';
+
+      const tomorrowQuick = document.createElement('button');
+      tomorrowQuick.type = 'button';
+      tomorrowQuick.className = 'pa-date-quick-btn';
+      tomorrowQuick.textContent = 'Завтра';
+
+      footer.appendChild(todayQuick);
+      footer.appendChild(tomorrowQuick);
+
+      popover.appendChild(head);
+      popover.appendChild(weekdaysRow);
+      popover.appendChild(grid);
+      popover.appendChild(footer);
+
+      const now = new Date();
+      let viewYear = now.getFullYear();
+      let viewMonth = now.getMonth();
+
+      function syncTrigger() {
+        valueSpan.textContent = formatDisplayDate(input.value);
+      }
+
+      function selectIso(isoStr) {
+        input.value = isoStr;
+        syncTrigger();
+        input.dispatchEvent(new Event('input', { bubbles: true }));
+        input.dispatchEvent(new Event('change', { bubbles: true }));
+        input.dispatchEvent(new Event('blur', { bubbles: true }));
+        ctrl.close();
+        trigger.focus();
+      }
+
+      function renderCalendar() {
+        const minStr = input.min || '';
+        const selectedStr = input.value || '';
+        const todayStr = toIsoDate(new Date());
+
+        monthLabel.textContent = `${MONTHS_UK[viewMonth]} ${viewYear}`;
+
+        if (minStr) {
+          const minDate = parseIsoDate(minStr);
+          const minYM = minDate.getFullYear() * 12 + minDate.getMonth();
+          const curYM = viewYear * 12 + viewMonth;
+          prevMonthBtn.disabled = curYM <= minYM;
+        } else {
+          prevMonthBtn.disabled = false;
+        }
+
+        grid.textContent = '';
+
+        const firstDay = new Date(viewYear, viewMonth, 1);
+        const startOffset = (firstDay.getDay() + 6) % 7; // Monday = 0
+        const daysInMonth = new Date(viewYear, viewMonth + 1, 0).getDate();
+        const prevMonthDays = new Date(viewYear, viewMonth, 0).getDate();
+        const totalCells = Math.ceil((startOffset + daysInMonth) / 7) * 7;
+
+        for (let i = 0; i < totalCells; i += 1) {
+          let cellDate;
+          let outside = false;
+          if (i < startOffset) {
+            cellDate = new Date(viewYear, viewMonth - 1, prevMonthDays - startOffset + i + 1);
+            outside = true;
+          } else if (i >= startOffset + daysInMonth) {
+            cellDate = new Date(viewYear, viewMonth + 1, i - (startOffset + daysInMonth) + 1);
+            outside = true;
+          } else {
+            cellDate = new Date(viewYear, viewMonth, i - startOffset + 1);
+          }
+
+          const iso = toIsoDate(cellDate);
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'pa-date-day';
+          btn.dataset.dateIso = iso;
+          btn.textContent = String(cellDate.getDate());
+          btn.setAttribute('aria-label', formatDisplayDate(iso));
+
+          if (outside) btn.classList.add('is-outside');
+          if (iso === todayStr) btn.classList.add('is-today');
+          if (iso === selectedStr) {
+            btn.classList.add('is-selected');
+            btn.setAttribute('aria-pressed', 'true');
+          }
+          if (minStr && iso < minStr) {
+            btn.disabled = true;
+          } else {
+            btn.addEventListener('click', (e) => {
+              e.stopPropagation();
+              selectIso(iso);
+            });
+          }
+          grid.appendChild(btn);
+        }
+      }
+
+      prevMonthBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        viewMonth -= 1;
+        if (viewMonth < 0) {
+          viewMonth = 11;
+          viewYear -= 1;
+        }
+        renderCalendar();
+      });
+
+      nextMonthBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        viewMonth += 1;
+        if (viewMonth > 11) {
+          viewMonth = 0;
+          viewYear += 1;
+        }
+        renderCalendar();
+      });
+
+      todayQuick.addEventListener('click', (e) => {
+        e.stopPropagation();
+        selectIso(toIsoDate(new Date()));
+      });
+
+      tomorrowQuick.addEventListener('click', (e) => {
+        e.stopPropagation();
+        selectIso(toIsoDate(new Date(Date.now() + 86400000)));
+      });
+
+      const ctrl = {
+        isOpen: false,
+        open() {
+          closeAll(ctrl);
+          const cur = parseIsoDate(input.value) || new Date();
+          viewYear = cur.getFullYear();
+          viewMonth = cur.getMonth();
+          renderCalendar();
+          ctrl.isOpen = true;
+          trigger.setAttribute('aria-expanded', 'true');
+          popover.classList.add('is-open');
+        },
+        close() {
+          if (!ctrl.isOpen) return;
+          ctrl.isOpen = false;
+          trigger.setAttribute('aria-expanded', 'false');
+          popover.classList.remove('is-open');
+        },
+        toggle() {
+          if (ctrl.isOpen) ctrl.close();
+          else ctrl.open();
+        },
+        sync: syncTrigger
+      };
+
+      input._paDateSync = syncTrigger;
+      allPickers.push(ctrl);
+
+      trigger.addEventListener('click', (e) => {
+        e.stopPropagation();
+        ctrl.toggle();
+      });
+
+      popover.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          ctrl.close();
+          trigger.focus();
+        }
+      });
+
+      trigger.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && ctrl.isOpen) {
+          ctrl.close();
+        }
+      });
+
+      input.addEventListener('change', syncTrigger);
+      if (input.form) {
+        input.form.addEventListener('reset', () => {
+          window.setTimeout(syncTrigger, 0);
+        });
+      }
+
+      wrap.appendChild(trigger);
+      wrap.appendChild(popover);
+      // Sync once page scripts set default date value
+      syncTrigger();
+      window.setTimeout(syncTrigger, 60);
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('.pa-date-wrap')) closeAll();
+    });
+  }
+
+  function syncCustomDate(inputEl) {
+    if (inputEl && typeof inputEl._paDateSync === 'function') {
+      inputEl._paDateSync();
+    }
+  }
+
   document.addEventListener('DOMContentLoaded', () => {
     initThemeToggle();
     initLiveCafeStatus();
@@ -566,6 +913,7 @@
     initFooterNewsletter();
     initFancybox();
     initCustomSelects();
+    initCustomDatePickers();
   });
 
   window.ParkAvenue = {
@@ -575,6 +923,7 @@
     initFancybox,
     observeDessertCards,
     flashAddedButton,
-    syncCustomSelect
+    syncCustomSelect,
+    syncCustomDate
   };
 })();

@@ -84,6 +84,7 @@
       dateInput.min = todayStr;
       const defaultDate = new Date(Date.now() + 2 * 86400000).toISOString().split('T')[0];
       dateInput.value = defaultDate;
+      window.ParkAvenue?.syncCustomDate?.(dateInput);
     }
 
     const cakeState = {
