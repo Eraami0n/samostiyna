@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="light dark">
   <title>Ательє тортів, Кава-бар &amp; ШІ-Сомельє — Cafe Park Avenue</title>
-  <meta name="description" content="Сконструюйте власний торт з візуальним розрізом шарів, налаштуйте specialty каву або пройдіть квіз ШІ-Сомельє десертів у Cafe Park Avenue.">
+  <meta name="description" content="Сконструюйте власний 3D-торт на Three.js з обертанням на 360°, розрізом шарів, велюром та свічками, налаштуйте specialty каву або пройдіть квіз ШІ-Сомельє у Cafe Park Avenue.">
   <link rel="canonical" href="https://samostiyna.vercel.app/atelier.html">
   <link rel="icon" type="image/svg+xml" href="assets/images/logo-mark.svg?v=2">
   <link rel="alternate icon" type="image/webp" href="assets/images/logo-mark.webp?v=2">
@@ -96,8 +96,11 @@
       </nav>
 
       <div class="max-w-3xl mb-8">
+        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#7C2D36]/10 dark:bg-[#DDA36A]/15 text-[#7C2D36] dark:text-[#DDA36A] text-xs font-bold uppercase tracking-wider mb-3">
+          ✨ Новинка • Інтерактивна 3D-студія тортів
+        </span>
         <h1 class="font-serif text-3xl sm:text-5xl font-bold">Інтерактивне Ательє смаку</h1>
-        <p class="text-sm sm:text-base text-[#68564E] dark:text-[#BCAE9F] mt-2">Три інтерактивні інструменти з миттєвим перерахунком, візуалізацією та додаванням у кошик.</p>
+        <p class="text-sm sm:text-base text-[#68564E] dark:text-[#BCAE9F] mt-2">Обертайте свій майбутній торт у 3D на 360° у реальному часі, налаштуйте specialty каву або пройдіть квіз ШІ-Сомельє.</p>
       </div>
 
       <!-- Mode Switcher Tabs -->
@@ -172,40 +175,65 @@
           </div>
         </div>
 
-        <!-- Sticky Live Cake Cross-Section Visualizer -->
-        <aside class="lg:col-span-5 lg:sticky lg:top-24 bg-white dark:bg-[#1C1512] p-6 sm:p-8 rounded-3xl border border-[#E6DDD0] dark:border-[#332722] shadow-lg space-y-6">
-          <div class="flex items-center justify-between">
-            <span class="text-xs uppercase tracking-[0.2em] font-bold text-[#9A6232] dark:text-[#DDA36A]">Живий розріз торта</span>
+        <!-- Sticky Live 3D Cake Studio Visualizer (Three.js) -->
+        <aside class="lg:col-span-5 lg:sticky lg:top-24 bg-white dark:bg-[#1C1512] p-5 sm:p-7 rounded-3xl border border-[#E6DDD0] dark:border-[#332722] shadow-lg space-y-5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs uppercase tracking-[0.18em] font-bold text-[#9A6232] dark:text-[#DDA36A]">3D-студія торта • 360°</span>
             <span id="cakePreviewPortions" class="text-xs font-bold px-3 py-1 rounded-full bg-[#F4ECE1] dark:bg-[#261D19]"></span>
           </div>
 
-          <!-- Interactive SVG Layered Cake -->
-          <div class="bg-[#FBF8F3] dark:bg-[#261D19] rounded-2xl p-6 flex items-center justify-center border border-[#E6DDD0] dark:border-[#332722]">
-            <svg viewBox="0 0 280 200" class="w-full max-w-[260px]" aria-label="Візуалізація шарів обраного торта">
-              <!-- Plate -->
-              <ellipse cx="140" cy="178" rx="115" ry="12" fill="#E6DDD0" />
-              <!-- Berries top decor -->
-              <g id="svgCakeBerries">
-                <circle cx="95" cy="48" r="10" fill="#7C2D36" />
-                <circle cx="115" cy="44" r="9" fill="#B91C1C" />
-                <circle cx="140" cy="42" r="11" fill="#312E81" />
-                <circle cx="165" cy="44" r="9" fill="#7C2D36" />
-                <circle cx="185" cy="49" r="10" fill="#B91C1C" />
-              </g>
-              <!-- Gold accents -->
-              <g id="svgCakeGold" class="hidden">
-                <polygon points="126,35 132,45 120,45" fill="#DDA36A" />
-                <polygon points="154,36 160,46 148,46" fill="#DDA36A" />
-              </g>
-              <!-- Sponge & Cream Layers -->
-              <rect data-svg-sponge x="55" y="54" width="170" height="22" rx="4" fill="#F3DFB8" />
-              <rect data-svg-cream x="55" y="76" width="170" height="16" fill="#C95D6D" />
-              <rect data-svg-sponge x="55" y="92" width="170" height="22" fill="#F3DFB8" />
-              <rect data-svg-cream x="55" y="114" width="170" height="16" fill="#C95D6D" />
-              <rect data-svg-sponge x="55" y="130" width="170" height="24" rx="4" fill="#F3DFB8" />
-              <!-- Outer Coating Outline -->
-              <rect id="svgCakeCoating" x="51" y="50" width="178" height="108" rx="10" fill="none" stroke="#F8F3EC" stroke-width="8" />
-            </svg>
+          <!-- Interactive Three.js 3D Stage (+ graceful SVG fallback) -->
+          <div id="cake3dStage" class="relative overflow-hidden rounded-2xl border border-[#E6DDD0] dark:border-[#332722] bg-gradient-to-b from-[#FBF6EE] to-[#EFE5D8] dark:from-[#261D19] dark:to-[#17110E]">
+            <span class="absolute top-3 left-3 z-10 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/85 dark:bg-[#120D0B]/80 backdrop-blur-sm border border-[#E6DDD0] dark:border-[#332722] text-[10px] font-extrabold uppercase tracking-wider text-[#7C2D36] dark:text-[#DDA36A]">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 status-pulse"></span>
+              3D WebGL
+            </span>
+
+            <div id="cake3dViewport" class="w-full h-[290px] sm:h-[320px]"></div>
+
+            <div id="cake3dDragHint" class="pointer-events-none absolute bottom-3 left-1/2 -translate-x-1/2 z-10 px-3 py-1 rounded-full bg-[#1E1410]/75 dark:bg-[#FBF8F3]/15 backdrop-blur-sm text-white text-[11px] font-semibold whitespace-nowrap transition-opacity duration-500">
+              Перетягніть для обертання 360°
+            </div>
+
+            <!-- Graceful 2D SVG fallback if WebGL is disabled -->
+            <div id="cakeSvgFallback" class="p-6 flex items-center justify-center">
+              <svg viewBox="0 0 280 200" class="w-full max-w-[260px]" aria-label="Візуалізація шарів обраного торта">
+                <ellipse cx="140" cy="178" rx="115" ry="12" fill="#E6DDD0" />
+                <g id="svgCakeBerries">
+                  <circle cx="95" cy="48" r="10" fill="#7C2D36" />
+                  <circle cx="115" cy="44" r="9" fill="#B91C1C" />
+                  <circle cx="140" cy="42" r="11" fill="#312E81" />
+                  <circle cx="165" cy="44" r="9" fill="#7C2D36" />
+                  <circle cx="185" cy="49" r="10" fill="#B91C1C" />
+                </g>
+                <g id="svgCakeGold" class="hidden">
+                  <polygon points="126,35 132,45 120,45" fill="#DDA36A" />
+                  <polygon points="154,36 160,46 148,46" fill="#DDA36A" />
+                </g>
+                <rect data-svg-sponge x="55" y="54" width="170" height="22" rx="4" fill="#F3DFB8" />
+                <rect data-svg-cream x="55" y="76" width="170" height="16" fill="#C95D6D" />
+                <rect data-svg-sponge x="55" y="92" width="170" height="22" fill="#F3DFB8" />
+                <rect data-svg-cream x="55" y="114" width="170" height="16" fill="#C95D6D" />
+                <rect data-svg-sponge x="55" y="130" width="170" height="24" rx="4" fill="#F3DFB8" />
+                <rect id="svgCakeCoating" x="51" y="50" width="178" height="108" rx="10" fill="none" stroke="#F8F3EC" stroke-width="8" />
+              </svg>
+            </div>
+          </div>
+
+          <!-- 3D Studio Interactive Toolbar -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2" role="toolbar" aria-label="Керування 3D-моделлю торта">
+            <button id="cake3dSliceBtn" type="button" aria-pressed="false" class="min-h-[38px] px-2.5 py-1.5 rounded-xl border border-[#E6DDD0] dark:border-[#332722] bg-[#FBF8F3] dark:bg-[#261D19] hover:border-[#7C2D36] dark:hover:border-[#DDA36A] text-xs font-bold transition-colors">
+              ✂️ Розріз 3D
+            </button>
+            <button id="cake3dRotateBtn" type="button" aria-pressed="true" class="min-h-[38px] px-2.5 py-1.5 rounded-xl border border-[#7C2D36] dark:border-[#DDA36A] bg-[#7C2D36]/10 dark:bg-[#DDA36A]/15 text-[#7C2D36] dark:text-[#DDA36A] text-xs font-bold transition-colors">
+              🔄 360°
+            </button>
+            <button id="cake3dResetBtn" type="button" class="min-h-[38px] px-2.5 py-1.5 rounded-xl border border-[#E6DDD0] dark:border-[#332722] bg-[#FBF8F3] dark:bg-[#261D19] hover:border-[#7C2D36] dark:hover:border-[#DDA36A] text-xs font-bold transition-colors">
+              ↺ Камера
+            </button>
+            <button id="cake3dSnapBtn" type="button" class="min-h-[38px] px-2.5 py-1.5 rounded-xl border border-[#E6DDD0] dark:border-[#332722] bg-[#FBF8F3] dark:bg-[#261D19] hover:border-[#7C2D36] dark:hover:border-[#DDA36A] text-xs font-bold transition-colors">
+              📷 Фото PNG
+            </button>
           </div>
 
           <div class="space-y-3 text-sm">
@@ -421,9 +449,12 @@
     </div>
   </dialog>
 
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js" defer></script>
   <script src="assets/js/data-fallback.js" defer></script>
   <script src="assets/js/core.js" defer></script>
   <script src="assets/js/cart.js" defer></script>
+  <script src="assets/js/cake3d.js" defer></script>
   <script src="assets/js/atelier.js" defer></script>
   <script defer src="/_vercel/insights/script.js"></script>
 </body>
