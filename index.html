@@ -98,19 +98,19 @@
         <a href="contacts.html" class="text-sm font-semibold text-[#1E1410] dark:text-[#F7F1E8] hover:text-[#7C2D36] dark:hover:text-[#DDA36A] transition-colors py-1">Контакти</a>
       </nav>
 
-      <div class="flex items-center gap-2.5">
-        <button id="themeToggleBtn" type="button" aria-pressed="false" aria-label="Увімкнути темну тему оформлення" class="w-10 h-10 rounded-full border border-[#E6DDD0] dark:border-[#332722] bg-white dark:bg-[#1C1512] flex items-center justify-center text-[#1E1410] dark:text-[#DDA36A] hover:border-[#7C2D36] transition-colors">
+      <div class="flex items-center gap-1.5 sm:gap-2.5">
+        <button id="themeToggleBtn" type="button" aria-pressed="false" aria-label="Увімкнути темну тему оформлення" class="w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-[#E6DDD0] dark:border-[#332722] bg-white dark:bg-[#1C1512] flex items-center justify-center text-[#1E1410] dark:text-[#DDA36A] hover:border-[#7C2D36] transition-colors">
           <svg data-theme-icon="moon" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
           <svg data-theme-icon="sun" class="w-5 h-5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 3v2m0 14v2m9-9h-2M5 12H3m15.364-6.364l-1.414 1.414M7.05 16.95l-1.414 1.414m12.728 0l-1.414-1.414M7.05 7.05L5.636 5.636M12 8a4 4 0 100 8 4 4 0 000-8z"/></svg>
         </button>
 
-        <button type="button" data-open-cart aria-label="Відкрити кошик замовлень" class="relative inline-flex items-center gap-2 min-h-[40px] px-4 py-2 rounded-full bg-[#7C2D36] hover:bg-[#5F2028] dark:bg-[#DDA36A] dark:hover:bg-[#E7B684] text-white dark:text-[#120D0B] text-xs sm:text-sm font-bold shadow-sm transition-colors">
+        <button type="button" data-open-cart aria-label="Відкрити кошик замовлень" class="relative inline-flex items-center gap-1.5 sm:gap-2 min-h-[38px] sm:min-h-[40px] px-3 sm:px-4 py-2 rounded-full bg-[#7C2D36] hover:bg-[#5F2028] dark:bg-[#DDA36A] dark:hover:bg-[#E7B684] text-white dark:text-[#120D0B] text-xs sm:text-sm font-bold shadow-sm transition-colors">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
           <span class="hidden sm:inline">Кошик</span>
-          <span data-cart-badge class="hidden min-w-[20px] h-5 px-1.5 rounded-full bg-[#FBF8F3] dark:bg-[#120D0B] text-[#7C2D36] dark:text-[#DDA36A] text-[11px] font-extrabold inline-flex items-center justify-center">0</span>
+          <span data-cart-badge class="hidden min-w-[18px] sm:min-w-[20px] h-5 px-1 sm:px-1.5 rounded-full bg-[#FBF8F3] dark:bg-[#120D0B] text-[#7C2D36] dark:text-[#DDA36A] text-[11px] font-extrabold inline-flex items-center justify-center">0</span>
         </button>
 
-        <button id="mobileMenuOpenBtn" type="button" aria-label="Відкрити меню навігації" class="lg:hidden w-10 h-10 rounded-full border border-[#E6DDD0] dark:border-[#332722] bg-white dark:bg-[#1C1512] flex items-center justify-center">
+        <button id="mobileMenuOpenBtn" type="button" aria-label="Відкрити меню навігації" class="lg:hidden w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-[#E6DDD0] dark:border-[#332722] bg-white dark:bg-[#1C1512] flex items-center justify-center">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
         </button>
       </div>
@@ -165,12 +165,53 @@
           </div>
         </div>
 
-        <div class="lg:col-span-5 hero-reveal hero-reveal-delay-1">
-          <div class="relative rounded-[2rem] overflow-hidden border border-[#E6DDD0] dark:border-[#332722] shadow-2xl bg-[#F4ECE1] dark:bg-[#1C1512]">
-            <img src="assets/images/hero-atelier.webp" alt="Авторський торт Сент-Оноре та корпусний десерт Малина в Cafe Park Avenue" width="1200" height="900" fetchpriority="high" decoding="async" class="w-full h-auto object-cover">
-            <div class="hero-reveal hero-reveal-delay-2 absolute bottom-4 left-4 right-4 sm:right-auto sm:max-w-sm bg-white/92 dark:bg-[#1C1512]/92 backdrop-blur-md px-4 py-3.5 rounded-2xl border border-[#E6DDD0] dark:border-[#332722] shadow-lg">
-              <p class="hero-nowrap whitespace-nowrap text-[10px] sm:text-[11px] uppercase tracking-widest font-bold text-[#9A6232] dark:text-[#DDA36A]">Свіжа випічка з 07:30</p>
-              <p class="hero-nowrap whitespace-nowrap font-serif text-xs sm:text-sm md:text-base font-bold mt-0.5">Торт «Сент-Оноре» &amp; Малиновий мус</p>
+        <div class="lg:col-span-5 min-w-0 hero-reveal hero-reveal-delay-1">
+          <div class="relative rounded-[2rem] overflow-hidden border border-[#E6DDD0] dark:border-[#332722] shadow-2xl bg-gradient-to-b from-[#FAF3E8] to-[#EFE4D6] dark:from-[#241B17] dark:to-[#15100D]">
+            <!-- Top Badges -->
+            <div class="absolute top-4 left-4 right-4 z-10 flex items-center justify-between gap-2 pointer-events-none">
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/85 dark:bg-[#120D0B]/80 backdrop-blur-md border border-[#E6DDD0] dark:border-[#332722] text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wider text-[#7C2D36] dark:text-[#DDA36A]">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 status-pulse"></span>
+                3D Кава-бар • 360°
+              </span>
+              <button id="heroCoffeeAddBtn" type="button" class="pointer-events-auto hero-nowrap whitespace-nowrap inline-flex items-center gap-1 px-3 py-1 rounded-full bg-[#7C2D36] hover:bg-[#5F2028] dark:bg-[#DDA36A] dark:hover:bg-[#E7B684] text-white dark:text-[#120D0B] text-[11px] font-bold shadow-md transition-colors">
+                <span>У кошик +</span>
+              </button>
+            </div>
+
+            <!-- Interactive Three.js 3D Coffee Viewport -->
+            <div id="heroCoffee3dViewport" class="w-full h-[300px] sm:h-[340px]"></div>
+
+            <!-- Graceful fallback image if WebGL is disabled -->
+            <div id="heroCoffeeFallback">
+              <img src="assets/images/hero-atelier.webp" alt="Авторський торт Сент-Оноре та корпусний десерт Малина в Cafe Park Avenue" width="1200" height="900" fetchpriority="high" decoding="async" class="w-full h-auto object-cover">
+            </div>
+
+            <!-- Floating Drag Hint -->
+            <div id="heroCoffeeDragHint" class="pointer-events-none absolute bottom-[126px] sm:bottom-[122px] left-1/2 -translate-x-1/2 z-10 px-3 py-1 rounded-full bg-[#1E1410]/80 dark:bg-[#120D0B]/85 backdrop-blur-sm text-white text-[10.5px] font-semibold whitespace-nowrap border border-white/15 transition-opacity duration-500">
+              Перетягніть чашку на 360°
+            </div>
+
+            <!-- Bottom Interactive Drink Switcher & Info Bar -->
+            <div class="relative z-10 p-3.5 sm:p-4 bg-white/90 dark:bg-[#1C1512]/90 backdrop-blur-md border-t border-[#E6DDD0] dark:border-[#332722] space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <div class="min-w-0">
+                  <p id="heroCoffeeTitle" class="hero-nowrap whitespace-nowrap font-serif text-sm sm:text-base font-bold leading-tight truncate">Specialty Капучино</p>
+                  <p id="heroCoffeeMeta" class="hero-nowrap whitespace-nowrap text-[11px] text-[#68564E] dark:text-[#BCAE9F] font-medium mt-0.5 truncate">Ефіопія Сидамо • 250 мл</p>
+                </div>
+                <span id="heroCoffeePrice" class="hero-nowrap whitespace-nowrap font-serif text-lg sm:text-xl font-bold text-[#7C2D36] dark:text-[#DDA36A] shrink-0">75 ₴</span>
+              </div>
+
+              <div class="grid grid-cols-3 gap-1 p-1 rounded-full bg-[#F4ECE1] dark:bg-[#261D19] border border-[#E6DDD0] dark:border-[#332722]" role="group" aria-label="Вибір 3D-напою">
+                <button type="button" data-hero-drink="cappuccino" aria-pressed="true" class="hero-nowrap whitespace-nowrap py-1.5 px-1.5 sm:px-2 rounded-full text-[10.5px] sm:text-xs font-bold transition-all bg-[#7C2D36] dark:bg-[#DDA36A] text-white dark:text-[#120D0B] shadow-sm">
+                  ☕ Капучино
+                </button>
+                <button type="button" data-hero-drink="matcha" aria-pressed="false" class="hero-nowrap whitespace-nowrap py-1.5 px-1.5 sm:px-2 rounded-full text-[10.5px] sm:text-xs font-bold transition-all text-[#1E1410] dark:text-[#F7F1E8]">
+                  🍵 Матча
+                </button>
+                <button type="button" data-hero-drink="iced" aria-pressed="false" class="hero-nowrap whitespace-nowrap py-1.5 px-1.5 sm:px-2 rounded-full text-[10.5px] sm:text-xs font-bold transition-all text-[#1E1410] dark:text-[#F7F1E8]">
+                  🧊 Айс-латте
+                </button>
+              </div>
             </div>
           </div>
         </div>
@@ -469,9 +510,12 @@
     </div>
   </dialog>
 
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js" defer></script>
   <script src="assets/js/data-fallback.js" defer></script>
   <script src="assets/js/core.js" defer></script>
   <script src="assets/js/cart.js" defer></script>
+  <script src="assets/js/coffee3d.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.umd.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12" defer></script>
